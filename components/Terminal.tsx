@@ -34,6 +34,13 @@ export default function Terminal() {
   // useRef so it doesn't cause re-renders when it updates
   const conversationRef = useRef<Array<{ role: string; content: string }>>([])
 
+  // ── Auto-redirect mobile users to the visual page ─────────────────────────
+  useEffect(() => {
+    if (window.innerWidth < 768) {
+      window.location.href = '/projects'
+    }
+  }, [])
+
   // ── Boot sequence: reveals one line every 160ms ──────────────────────────
   useEffect(() => {
     let i = 0
@@ -247,7 +254,12 @@ export default function Terminal() {
 
       {/* Bottom status bar */}
       <div className={styles.statusbar}>
-        <span className={styles.statusLeft}>YashOS v1.0 · Next.js + Groq</span>
+        <span className={styles.statusLeft}>
+          YashOS v1.1 · Next.js + Groq ·{' '}
+          <a href="/projects" className={styles.visualLink}>
+            not a terminal person?
+          </a>
+        </span>
         <div className={styles.statusRight}>
           <span><span className={styles.online}>●</span> groq online</span>
           <span>↑↓ history</span>

@@ -41,5 +41,5 @@ body {
   color: var(--text-primary);
   font-family: var(--font-mono);
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;   /* the Terminal component handles its own scrolling */
+  overflow-x: hidden;   /* the Terminal component handles its own scrolling */
 }
