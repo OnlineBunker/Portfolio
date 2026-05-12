@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@600;700&display=swap');
+ 
+/* All colours live here as variables.
+   Change --purple to change the entire accent colour of the site. */
+:root {
+  --bg-primary:    #0d0f1a;   /* darkest — main background */
+  --bg-secondary:  #111320;   /* slightly lighter — panels */
+  --bg-tertiary:   #131520;   /* topbar, statusbar */
+
+  --border:        #1e2130;   /* subtle dividers */
+  --border-light:  #2a2d3e;   /* chip borders, hover borders */
+
+  --text-primary:   #c8d3f5;  /* main text */
+  --text-secondary: #9aa0bf;  /* output text */
+  --text-muted:     #4a5270;  /* labels, hints */
+  --text-dim:       #2a2d3e;  /* very faint — statusbar text */
+
+  --purple: #7c6af7;   /* main accent — prompt, badges */
+  --green:  #41d99c;   /* success, available status */
+  --amber:  #f7c948;   /* warnings, timestamps */
+  --blue:   #5eaeff;   /* links */
+  --red:    #ff6b8a;   /* errors */
+
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-display: 'Syne', sans-serif;
+}
+
+/* Hard reset — remove browser default spacing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;   /* the Terminal component handles its own scrolling */
+}

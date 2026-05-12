@@ -1,0 +1,103 @@
+.block {
+  margin-bottom: 20px;
+  animation: fadeUp 0.15s ease-out both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Prompt row */
+.promptRow {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 7px;
+  flex-wrap: wrap;
+}
+
+.user { color: var(--purple); }
+.at   { color: var(--text-muted); }
+.dir  { color: var(--green); }
+.sym  { color: var(--text-muted); margin: 0 7px; }
+.cmd  { color: var(--text-primary); }
+
+/* Result area */
+.result {
+  padding-left: 2px;
+}
+
+/* Text lines */
+.line {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+/* Table */
+.table {
+  display: grid;
+  gap: 2px;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.tableKey { color: var(--text-muted); }
+.tableVal { color: var(--text-secondary); }
+
+/* Colour modifiers */
+.purple { color: var(--purple) !important; }
+.green  { color: var(--green)  !important; }
+.amber  { color: var(--amber)  !important; }
+.blue   { color: var(--blue)   !important; }
+.red    { color: var(--red)    !important; }
+
+/* LLM block */
+.llmBlock {
+  border-left: 2px solid var(--purple);
+  padding-left: 12px;
+}
+
+.llmBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.llmDot { color: var(--purple); }
+
+.llmContent {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  white-space: pre-wrap;   /* preserves line breaks in LLM reply */
+}
+
+.thinking {
+  color: var(--text-muted);
+}
+
+/* Blinking block cursor during streaming */
+.streamCursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: var(--purple);
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
