@@ -1,6 +1,6 @@
 # Portfolio Design System & Engineering Rules
 
-Status: **Pass 1 locked** — governs Passes 2, 3, and 4 for `/home/antigravity/OnlineBunker/Portfolio`.
+Status: **Pass 4 audited** — governs `/home/antigravity/OnlineBunker/Portfolio`.
 
 ## 1. Concept
 
@@ -130,7 +130,7 @@ Every interactive and route surface must define non-happy paths in visitor-facin
 
 ## 9. Four-Pass Build Protocol
 
-1. **Pass 1:** Design system rules (`DESIGN_SYSTEM.md`, `styles/tokens.css`), hero trace generator, and verified typed content modules (`content/*.ts`). No pages yet.
-2. **Pass 2 (current):** Replace legacy `app/` shell (removing Groq terminal, `/api/chat`, and mobile redirect), restore Dec 23 `public/resume.pdf`, update OSS count to `36` external PRs across `14` repos, and build the scroll-scrubbed hero batching figure alone with its states. Browser-screenshot and verify at `390px`, `768px`, and `1440px`.
-3. **Pass 3:** Add the three deep case studies, Open Source 36-PR ledger (with filter + empty state), Experience/Education/Recognition, Contact, persistent mobile nav, and `loading.tsx`/`error.tsx`/`not-found.tsx`. Browser-screenshot and verify at `390px`, `768px`, and `1440px`.
-4. **Pass 4:** Full audit — list every claim and number next to its source file, flag anything unverified or resume-only, verify every outbound link resolves, audit contrast/a11y/reduced-motion/accent-budget (`<= 3%`), and confirm zero banned patterns at `390px`, `768px`, and `1440px`.
+1. **Pass 1 (done):** Design system rules (`DESIGN_SYSTEM.md`, `styles/tokens.css`), hero trace generator, and verified typed content modules (`content/*.ts`). No pages yet.
+2. **Pass 2 (done):** Replace legacy `app/` shell (removing Groq terminal, `/api/chat`, and mobile redirect), restore Dec 23 `public/resume.pdf`, update OSS count to `36` external PRs across `14` repos, and build the scroll-scrubbed hero batching figure alone with its states. Browser-screenshot and verify at `390px`, `768px`, and `1440px`.
+3. **Pass 3 (done):** Add the three deep case studies, Open Source 36-PR ledger (with filter + empty state), Experience/Education/Recognition, Contact, persistent mobile nav, and `loading.tsx`/`error.tsx`/`not-found.tsx`. Browser-screenshot and verify at `390px`, `768px`, and `1440px`.
+4. **Pass 4 (audited):** Full audit (`AUDIT.md`, `app/global-error.tsx`, `scripts/verify-pass4.py`) — list every claim and number next to its source file, flag anything unverified or resume-only, verify every outbound link resolves (including live Chromium checks on the 3 deployed apps), audit contrast/a11y/reduced-motion/accent-budget (`<= 3%`), and confirm zero banned patterns at `390px`, `768px`, and `1440px`.

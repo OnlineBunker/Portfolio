@@ -233,7 +233,7 @@ if (badMetrics === 0) {
   pass(`all ${metricCount} case-study VerifiedMetric entries have denominator & source`);
 }
 
-// Open source assertions: 33 unique PRs across 13 unique repos
+// Open source assertions: 36 unique PRs across 14 unique repos
 const seenRepos = new Set();
 const seenPrUrls = new Set();
 let badPrUrls = 0;
@@ -282,7 +282,7 @@ if (EXPERIENCE_DATA.roles.length === 2) {
   fail('EXPERIENCE_DATA', `roles=${EXPERIENCE_DATA.roles.length}`);
 }
 
-// 5. Resolve all outbound URLs (case studies, site, hero, OSS repos + all 33 PRs)
+// 5. Resolve all outbound URLs (case studies, site, hero, OSS repos + all 36 PRs)
 const urlSet = new Set();
 for (const l of SITE_CONTENT.contactLinks) {
   if (l.href.startsWith('http')) urlSet.add(l.href);

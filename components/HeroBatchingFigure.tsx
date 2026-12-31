@@ -693,7 +693,7 @@ export function HeroBatchingFigure({
                     : `${frame.usedBlocks} / ${trace.totalPoolBlocks} · ${frame.kvMemoryMb.toFixed(2)} MB`}
                 </dd>
                 <dd className={styles.metricDenom}>
-                  peak {trace.benchmark.continuousPaged.peakBlocks} / {trace.benchmark.continuousPaged.peakKvMb.toFixed(2)} MB vs {trace.benchmark.staticBatching.peakKvMb.toFixed(2)} MB
+                  peak {trace.benchmark.continuousPaged.peakBlocks} ({trace.benchmark.continuousPaged.peakKvMb.toFixed(2)} vs {trace.benchmark.staticBatching.peakKvMb.toFixed(2)} MB)
                 </dd>
               </div>
               <div className={styles.metricCell}>

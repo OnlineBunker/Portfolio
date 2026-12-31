@@ -9,7 +9,7 @@ export const OPEN_SOURCE_DATA: OpenSourceData = {
   javascriptPrCount: 4,
   verifiedDate: '2026-12-30',
   scopeNote:
-    '36/39 total merged pull requests authored by OnlineBunker in repositories he does not own (32/36 Python, 4/36 JavaScript), measured 2026-12-30 via GitHub Search API.',
+    '36/39 total merged pull requests authored by OnlineBunker outside OnlineBunker/* (32/36 Python, 4/36 JavaScript), measured 2026-12-30 via GitHub Search API.',
   excludedNote:
     'Excludes only 3 pull requests in own OnlineBunker/* repositories (OnlineBunker/FeeMovie#1, #2; OnlineBunker/EvoScientist#1).',
   sourceQuery: 'gh search prs --author OnlineBunker --merged --limit 100',

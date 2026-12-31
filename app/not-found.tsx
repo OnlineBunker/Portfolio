@@ -13,6 +13,9 @@ export default function NotFound() {
           <Link href="/" className={styles.button}>
             {SITE_CONTENT.states.notFoundActionLabel}
           </Link>
+          <Link href="/#case-studies" className={styles.secondaryLink}>
+            Case studies
+          </Link>
           <a
             href={SITE_CONTENT.githubUrl}
             target="_blank"

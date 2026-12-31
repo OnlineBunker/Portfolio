@@ -13,12 +13,12 @@ export const SITE_CONTENT: SiteContent = {
   metaDescription:
     'Case studies from Yash Dhankhar covering a from-scratch LLM inference engine, a multi-agent systems compiler, a cited RAG pipeline, and 36 merged pull requests across 14 external repositories (measured 2026-12-30).',
   nav: [
-    { label: 'Engine', href: '#engine' },
-    { label: 'Case Studies', href: '#case-studies' },
-    { label: 'Open Source', href: '#open-source' },
-    { label: 'Experience', href: '#experience' },
+    { label: 'Engine', href: '/#engine' },
+    { label: 'Case Studies', href: '/#case-studies' },
+    { label: 'Open Source', href: '/#open-source' },
+    { label: 'Experience', href: '/#experience' },
+    { label: 'Contact', href: '/#contact' },
     { label: 'Resume', href: '/resume.pdf' },
-    { label: 'Contact', href: '#contact' },
   ],
   contactLead:
     'Direct links to source code, work history, resume, and email.',
@@ -37,7 +37,6 @@ export const SITE_CONTENT: SiteContent = {
       label: 'linkedin.com/in/yash-d-dhankhar',
       href: 'https://www.linkedin.com/in/yash-d-dhankhar',
       kind: 'profile',
-      note: 'LinkedIn may prompt automated requests to sign in.',
     },
     {
       label: 'Resume (PDF)',

@@ -121,7 +121,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         label: 'CodeSpire Hackathon',
         value: '1st place',
         denominator: '20+ competing teams',
-        source: 'yash_dhankhar_resume.pdf (Dec 2026)',
+        source: 'public/resume.pdf (23 Dec 2026)',
       },
     ],
     decisions: [
