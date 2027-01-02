@@ -93,10 +93,10 @@ export const CONTACT_INFO = {
 } as const;
 
 export const SKIN_OPTIONS: readonly { id: SkinId; label: string; angleDeg: number }[] = [
-  { id: 'warm', label: 'WARM', angleDeg: -42 },
-  { id: 'dark', label: 'DARK', angleDeg: -14 },
-  { id: 'neon', label: 'NEON', angleDeg: 14 },
-  { id: 'mono', label: 'MONO', angleDeg: 42 },
+  { id: 'warm', label: 'WARM', angleDeg: 48 },
+  { id: 'dark', label: 'DARK', angleDeg: 74 },
+  { id: 'neon', label: 'NEON', angleDeg: 106 },
+  { id: 'mono', label: 'MONO', angleDeg: 132 },
 ];
 
 export const TITLE_KEYCAPS: readonly TitleKeycap[] = [
