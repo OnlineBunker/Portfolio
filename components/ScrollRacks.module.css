@@ -345,7 +345,7 @@
 
 .ledMatrix {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(10, 1fr);
   gap: 7px;
   padding: var(--space-4);
   border-radius: var(--radius-lg);

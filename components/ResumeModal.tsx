@@ -71,7 +71,7 @@ export function ResumeModal() {
               }}
               data-testid="resume-tab-pdf"
             >
-              Dec 23 PDF Preview
+              PDF Preview
             </button>
           </div>
 

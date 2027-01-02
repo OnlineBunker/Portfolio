@@ -50,6 +50,27 @@ const HardwareContext = createContext<HardwareContextValue | null>(null);
 
 const SKIN_STORAGE_KEY = 'yash_os_skin_v2';
 
+const SKIN_THEME_COLORS: Record<SkinId, { bg: string; scheme: 'light' | 'dark' }> = {
+  warm: { bg: '#D5CFC2', scheme: 'light' },
+  dark: { bg: '#0D0F13', scheme: 'dark' },
+  neon: { bg: '#080914', scheme: 'dark' },
+  mono: { bg: '#CECECA', scheme: 'light' },
+};
+
+function applySkinChrome(next: SkinId) {
+  if (typeof document === 'undefined') return;
+  const meta = SKIN_THEME_COLORS[next];
+  document.documentElement.dataset.skin = next;
+  document.documentElement.style.colorScheme = meta.scheme;
+  let tag = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.name = 'theme-color';
+    document.head.appendChild(tag);
+  }
+  tag.content = meta.bg;
+}
+
 export function HardwareProvider({ children }: { children: ReactNode }) {
   const [skin, setSkinState] = useState<SkinId>('warm');
   const [volume, setVolumeState] = useState<number>(0.4);
@@ -67,12 +88,12 @@ export function HardwareProvider({ children }: { children: ReactNode }) {
       const saved = window.localStorage.getItem(SKIN_STORAGE_KEY) as SkinId | null;
       if (saved && SKIN_OPTIONS.some((s) => s.id === saved)) {
         setSkinState(saved);
-        document.documentElement.dataset.skin = saved;
+        applySkinChrome(saved);
       } else {
-        document.documentElement.dataset.skin = 'warm';
+        applySkinChrome('warm');
       }
     } catch {
-      document.documentElement.dataset.skin = 'warm';
+      applySkinChrome('warm');
     }
     soundEngine.setVolume(0.4);
   }, []);
@@ -101,9 +122,7 @@ export function HardwareProvider({ children }: { children: ReactNode }) {
 
   const setSkin = useCallback((next: SkinId) => {
     setSkinState(next);
-    if (typeof document !== 'undefined') {
-      document.documentElement.dataset.skin = next;
-    }
+    applySkinChrome(next);
     try {
       window.localStorage.setItem(SKIN_STORAGE_KEY, next);
     } catch {

@@ -56,7 +56,7 @@ def main() -> int:
     check("Source:" not in data_ts, "Zero clinical 'Source:' footnotes in portfolioData.ts")
 
     resume_pdf = ROOT / "public/resume.pdf"
-    check(resume_pdf.exists() and resume_pdf.stat().st_size == 94461, "public/resume.pdf is exact Dec 23 PDF (94,461 bytes)")
+    check(resume_pdf.exists() and resume_pdf.stat().st_size == 99040, "public/resume.pdf is exact updated resume PDF (99,040 bytes)")
 
     for legacy in ("components/Terminal.tsx", "lib/commands.ts", "lib/systemPromt.ts"):
         check(not (ROOT / legacy).exists(), f"Legacy file deleted: {legacy}")
@@ -76,8 +76,8 @@ def main() -> int:
         with urllib.request.urlopen(f"{BASE_URL}/resume.pdf", timeout=10) as r:
             body = r.read()
             check(
-                r.status == 200 and "pdf" in r.headers.get("Content-Type", "").lower() and len(body) == 94461,
-                "GET /resume.pdf returns HTTP 200 application/pdf (94,461 bytes)",
+                r.status == 200 and "pdf" in r.headers.get("Content-Type", "").lower() and len(body) == 99040,
+                "GET /resume.pdf returns HTTP 200 application/pdf (99,040 bytes)",
             )
 
         for mode in ("casual", "tech"):
@@ -196,8 +196,8 @@ def main() -> int:
             p1440.wait_for_timeout(180)
             modal_txt = p1440.get_by_test_id("resume-modal").inner_text()
             check(
-                "From-Scratch LLM Inference" in modal_txt and "36 Merged Pull Requests" in modal_txt,
-                "1440px: spring RESUME latch opens inline paper dossier with LLM Engine & 36 PRs",
+                "From-Scratch LLM Inference" in modal_txt and "40 Merged Pull Requests" in modal_txt,
+                "1440px: spring RESUME latch opens inline paper dossier with LLM Engine & 40 PRs",
             )
             p1440.screenshot(path=str(SHOT_DIR / "audit_1440_resume.png"))
             p1440.keyboard.press("Escape")
@@ -205,10 +205,10 @@ def main() -> int:
             check(p1440.locator('[data-testid="resume-modal"]').count() == 0, "1440px: Escape closes inline resume modal")
 
             # Lower Scroll Racks: 036 mechanical trophy + expandable 36-PR ledger + Copy Email
-            check("036" in p1440.get_by_test_id("oss-drum-counter").inner_text().replace("\n", ""), "1440px: OSS mechanical drum counter displays 036")
+            check("040" in p1440.get_by_test_id("oss-drum-counter").inner_text().replace("\n", ""), "1440px: OSS mechanical drum counter displays 040")
             p1440.get_by_test_id("oss-ledger-toggle").click()
             p1440.wait_for_timeout(120)
-            check(p1440.locator('[data-testid="oss-pr-link"]').count() == 36, "1440px: OSS ledger renders all 36 external PR links")
+            check(p1440.locator('[data-testid="oss-pr-link"]').count() == 40, "1440px: OSS ledger renders all 40 external PR links")
             p1440.get_by_test_id("oss-lang-javascript").click()
             p1440.wait_for_timeout(100)
             check(p1440.locator('[data-testid="oss-pr-link"]').count() == 4, "1440px: OSS JavaScript filter -> 4 PRs")

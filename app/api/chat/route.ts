@@ -43,7 +43,7 @@ export async function POST(request: Request): Promise<Response> {
     body = (await request.json()) as ChatRequestBody;
   } catch {
     return streamTextReply(
-      "Ask me anything about LLM Engine, Agent Forge, Lumi, my 36 OSS PRs, or life in New Delhi.",
+      "Ask me anything about LLM Engine, Agent Forge, Lumi, my 40 OSS PRs, or life in New Delhi.",
       'fallback'
     );
   }

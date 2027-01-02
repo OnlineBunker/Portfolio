@@ -127,7 +127,7 @@ function CartridgeCard({
         <div className={styles.cartMiddleRow}>
           <CartridgeGraphic id={cart.id} />
           {cart.id === 'oss-36' ? (
-            <div className={styles.drumCounter} aria-label="036 merged pull requests">
+            <div className={styles.drumCounter} aria-label="040 merged pull requests">
               <span className={styles.drumDigit}>{prDigits[0]}</span>
               <span className={styles.drumDigit}>{prDigits[1]}</span>
               <span className={styles.drumDigit}>{prDigits[2]}</span>
@@ -177,7 +177,7 @@ export function LeftDeckBay() {
 
   useEffect(() => {
     let frame = 0;
-    const target = 36;
+    const target = 40;
     const step = () => {
       frame += 3;
       if (frame >= target) {

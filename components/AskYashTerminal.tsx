@@ -65,7 +65,7 @@ export function AskYashTerminal() {
         {
           id: `clr-${Date.now()}`,
           role: 'assistant',
-          text: 'Terminal cleared. Ask me anything about my projects, 36 OSS PRs, internships, or life outside code.',
+          text: 'Terminal cleared. Ask me anything about my projects, 40 OSS PRs, internships, or life outside code.',
         },
       ]);
     }
@@ -165,7 +165,7 @@ export function AskYashTerminal() {
         return;
       }
 
-      if (cmd === 'jump to full 36-pr matrix') {
+      if (cmd === 'jump to full 40-pr matrix') {
         setInput('');
         jumpToSection('oss');
         return;
@@ -221,7 +221,7 @@ export function AskYashTerminal() {
             t.id === assistantId
               ? {
                   ...t,
-                  text: "I'm Yash — ask me about LLM Engine (47.03x Triton), Agent Forge, Lumi, my 36 merged OSS PRs, or reach me at yash.dhankhar06@gmail.com.",
+                  text: "I'm Yash — ask me about LLM Engine (47.03x Triton), Agent Forge, Lumi, my 40 merged OSS PRs, or reach me at yash.dhankhar06@gmail.com.",
                 }
               : t
           )
@@ -272,7 +272,10 @@ export function AskYashTerminal() {
 
         {/* Top Nameplate */}
         <div className={styles.nameplate}>
-          <span className={styles.nameplateText}>{CONTACT_INFO.terminalHeader}</span>
+          <span className={styles.nameplateText}>
+            <span className={styles.nameplateFull}>{CONTACT_INFO.terminalHeader}</span>
+            <span className={styles.nameplateShort}>ASK YASH // v1.0</span>
+          </span>
           <span className={styles.modeReadout} data-testid="terminal-mode-readout">
             {mountedCartridge ? `[${mountedCartridge.cardTitle.toUpperCase()}] · ` : ''}
             {personaMode === 'tech' ? 'TECH' : 'CASUAL'}
@@ -371,7 +374,7 @@ export function AskYashTerminal() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Type a question for Yash..."
+              placeholder="Ask Yash..."
               autoComplete="off"
               className={styles.inputWell}
               data-testid="terminal-input"

@@ -148,7 +148,7 @@ export function CartridgeDrawer() {
                 jumpToSection('oss');
               }}
             >
-              Browse All 36 PRs ↓
+              Browse All 40 PRs ↓
             </button>
           ) : null}
 
