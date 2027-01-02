@@ -1,0 +1,411 @@
+/* ==========================================================================
+   Yash Dhankhar // Portfolio OS v2.0 — Master Hardware Token Sheet
+   Four systemic color-index skins: warm (default), dark, neon, mono
+   ========================================================================== */
+
+:root,
+[data-skin='warm'] {
+  /* Fonts */
+  --font-display-stack: var(--font-display), system-ui, sans-serif;
+  --font-sans-stack: var(--font-sans), system-ui, sans-serif;
+  --font-mono-stack: var(--font-mono), monospace;
+
+  /* 4px Spacing Grid & Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --hit-min: 44px;
+  --hit-touch: 48px;
+  --console-max: 1360px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-crt: 24px;
+  --radius-pill: 999px;
+
+  /* Durations & Easing Curves */
+  --dur-press: 120ms;
+  --dur-rebound: 200ms;
+  --dur-ui: 260ms;
+  --dur-drawer: 340ms;
+  --dur-counter: 520ms;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-linear: linear;
+
+  /* WARM Skin (Default — Machined Putty Chassis) */
+  --bg-page: #D5CFC2;
+  --bg-chassis: #E4DFD3;
+  --bg-chassis-raised: #ECE8DD;
+  --bg-panel: #DCD6C8;
+  --bg-well: #F5F2EA;
+  --border-seam: #BEB7A7;
+  --border-highlight: #F7F4EC;
+  --screw-fill: #B3AC9C;
+  --screw-slot: #6E685C;
+
+  --ink-primary: #1F2022;
+  --ink-secondary: #5C5952;
+  --ink-muted: #7A756B;
+  --ink-on-accent: #FFFFFF;
+
+  --led-online: #22C55E;
+  --led-idle: #9CA3AF;
+  --led-alert: #EF4444;
+  --led-amber: #F59E0B;
+
+  /* 3D Extruded Title Keycaps */
+  --key-cream-top: #ECE7DC;
+  --key-cream-side: #B9B2A2;
+  --key-cream-ink: #1F2022;
+  --key-dark-top: #3E3F42;
+  --key-dark-side: #1F2022;
+  --key-dark-ink: #F5F2EA;
+  --key-accent-top: #F05A28;
+  --key-accent-side: #B33810;
+  --key-accent-ink: #FFFFFF;
+
+  /* Four Sculpted Hardware Cartridges */
+  --cart-blue-bg: #2F6FE4;
+  --cart-blue-lip: #1D49A7;
+  --cart-blue-ink: #FFFFFF;
+  --cart-blue-sub: #DBEAFE;
+
+  --cart-yellow-bg: #F5BE41;
+  --cart-yellow-lip: #BA8612;
+  --cart-yellow-ink: #241B05;
+  --cart-yellow-sub: #4A3709;
+
+  --cart-mint-bg: #7DC8A7;
+  --cart-mint-lip: #468B6D;
+  --cart-mint-ink: #112B20;
+  --cart-mint-sub: #1C4533;
+
+  --cart-orange-bg: #F26329;
+  --cart-orange-lip: #B23B0C;
+  --cart-orange-ink: #FFFFFF;
+  --cart-orange-sub: #FFEDD5;
+
+  --counter-bg: #202124;
+  --counter-ink: #F8FAFC;
+  --counter-border: #111214;
+
+  /* CRT Terminal & Mini OLEDs */
+  --crt-bezel: #DAD4C6;
+  --crt-glass: #16181B;
+  --crt-glass-edge: #0D0E10;
+  --crt-agent: #F06A35;
+  --crt-user: #94A3B8;
+  --crt-text: #EAE7DF;
+  --crt-pill-bg: #23262B;
+  --crt-pill-border: #383D45;
+  --crt-pill-ink: #D6D3CB;
+
+  --oled-bg: #1B1D20;
+  --oled-bar: #E4DFD3;
+  --oled-wave: #F05A28;
+
+  /* Metallic Controls & Paper Resume */
+  --knob-face-a: #F4F1E8;
+  --knob-face-b: #A9A294;
+  --knob-ring: #6E685B;
+  --pill-btn-bg: #DDD7C9;
+  --pill-btn-side: #A9A293;
+
+  --paper-bg: #FAF7F0;
+  --paper-ink: #1B1C1E;
+  --paper-muted: #5A5750;
+  --paper-rule: #D8D2C5;
+  --backdrop-scrim: rgba(20, 20, 22, 0.56);
+
+  /* Tactile 3D Shadows */
+  --shadow-chassis: 0 24px 60px rgba(31, 30, 27, 0.22), inset 0 2px 0 #F7F4EC, inset 0 -3px 0 #BEB7A7;
+  --shadow-panel-inset: inset 0 2px 5px rgba(31, 30, 27, 0.12), inset 0 -1px 0 #F7F4EC;
+  --shadow-cart-blue: 0 6px 0 #1D49A7, 0 12px 20px rgba(29, 73, 167, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.32);
+  --shadow-cart-yellow: 0 6px 0 #BA8612, 0 12px 20px rgba(186, 134, 18, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.42);
+  --shadow-cart-mint: 0 6px 0 #468B6D, 0 12px 20px rgba(70, 139, 109, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.38);
+  --shadow-cart-orange: 0 6px 0 #B23B0C, 0 12px 20px rgba(178, 59, 12, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.32);
+  --shadow-send: 0 5px 0 #B33810, 0 10px 18px rgba(179, 56, 16, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  --shadow-pill-btn: 0 3px 0 #A9A293, 0 5px 10px rgba(31, 30, 27, 0.14), inset 0 1px 0 #F7F4EC;
+  --shadow-knob: 0 6px 12px rgba(31, 30, 27, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.7);
+  --shadow-crt: inset 0 6px 18px rgba(0, 0, 0, 0.72), inset 0 0 0 2px #0B0C0E;
+  --shadow-modal: 0 32px 80px rgba(15, 15, 18, 0.42);
+}
+
+/* DARK Skin — Anodized Matte Obsidian */
+[data-skin='dark'] {
+  --bg-page: #0D0F13;
+  --bg-chassis: #1B1E24;
+  --bg-chassis-raised: #232730;
+  --bg-panel: #15181D;
+  --bg-well: #101317;
+  --border-seam: #2E333D;
+  --border-highlight: #323844;
+  --screw-fill: #3A404D;
+  --screw-slot: #121418;
+
+  --ink-primary: #F2EFE9;
+  --ink-secondary: #A3AAB8;
+  --ink-muted: #767E8F;
+  --ink-on-accent: #FFFFFF;
+
+  --key-cream-top: #2B303B;
+  --key-cream-side: #14171D;
+  --key-cream-ink: #F2EFE9;
+  --key-dark-top: #14171C;
+  --key-dark-side: #08090C;
+  --key-dark-ink: #CBD5E1;
+  --key-accent-top: #FF6B35;
+  --key-accent-side: #B83D12;
+  --key-accent-ink: #FFFFFF;
+
+  --cart-blue-bg: #2563EB;
+  --cart-blue-lip: #1E3A8A;
+  --cart-blue-ink: #FFFFFF;
+  --cart-blue-sub: #DBEAFE;
+
+  --cart-yellow-bg: #F59E0B;
+  --cart-yellow-lip: #92400E;
+  --cart-yellow-ink: #1C1303;
+  --cart-yellow-sub: #451A03;
+
+  --cart-mint-bg: #10B981;
+  --cart-mint-lip: #065F46;
+  --cart-mint-ink: #032219;
+  --cart-mint-sub: #052E16;
+
+  --cart-orange-bg: #F9572A;
+  --cart-orange-lip: #9A2B0C;
+  --cart-orange-ink: #FFFFFF;
+  --cart-orange-sub: #FFEDD5;
+
+  --crt-bezel: #22262F;
+  --crt-glass: #090B0E;
+  --crt-glass-edge: #040507;
+  --crt-agent: #FF7847;
+  --crt-user: #94A3B8;
+  --crt-text: #F1F5F9;
+  --crt-pill-bg: #161A22;
+  --crt-pill-border: #2D3545;
+  --crt-pill-ink: #CBD5E1;
+
+  --oled-bg: #0A0C0F;
+  --oled-bar: #38BDF8;
+  --oled-wave: #FF6B35;
+
+  --knob-face-a: #4A5160;
+  --knob-face-b: #1F232B;
+  --knob-ring: #0E1014;
+  --pill-btn-bg: #282D37;
+  --pill-btn-side: #111318;
+
+  --paper-bg: #181B21;
+  --paper-ink: #F2EFE9;
+  --paper-muted: #A3AAB8;
+  --paper-rule: #2E333D;
+  --backdrop-scrim: rgba(4, 6, 9, 0.74);
+
+  --shadow-chassis: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 #323844, inset 0 -3px 0 #0E1014;
+  --shadow-panel-inset: inset 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 -1px 0 #2A303B;
+  --shadow-cart-blue: 0 6px 0 #1E3A8A, 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --shadow-cart-yellow: 0 6px 0 #92400E, 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-cart-mint: 0 6px 0 #065F46, 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --shadow-cart-orange: 0 6px 0 #9A2B0C, 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --shadow-send: 0 5px 0 #B83D12, 0 10px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --shadow-pill-btn: 0 3px 0 #111318, 0 6px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 #3B4252;
+  --shadow-knob: 0 6px 14px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+/* NEON Skin — High-Voltage Cyber Synth */
+[data-skin='neon'] {
+  --bg-page: #080914;
+  --bg-chassis: #14172E;
+  --bg-chassis-raised: #1B2040;
+  --bg-panel: #0E1124;
+  --bg-well: #0A0C1B;
+  --border-seam: #2B3263;
+  --border-highlight: #3D468A;
+  --screw-fill: #465099;
+  --screw-slot: #131630;
+
+  --ink-primary: #F4F6FF;
+  --ink-secondary: #A5B0E8;
+  --ink-muted: #7682C4;
+  --ink-on-accent: #090A14;
+
+  --key-cream-top: #232952;
+  --key-cream-side: #10132B;
+  --key-cream-ink: #F4F6FF;
+  --key-dark-top: #11142B;
+  --key-dark-side: #070814;
+  --key-dark-ink: #00E5FF;
+  --key-accent-top: #FF2E7E;
+  --key-accent-side: #A60D4B;
+  --key-accent-ink: #FFFFFF;
+
+  --cart-blue-bg: #00C8FF;
+  --cart-blue-lip: #007699;
+  --cart-blue-ink: #041921;
+  --cart-blue-sub: #062D3B;
+
+  --cart-yellow-bg: #C8FF00;
+  --cart-yellow-lip: #789900;
+  --cart-yellow-ink: #161F00;
+  --cart-yellow-sub: #2A3B00;
+
+  --cart-mint-bg: #00F5A0;
+  --cart-mint-lip: #008F5D;
+  --cart-mint-ink: #022116;
+  --cart-mint-sub: #053B28;
+
+  --cart-orange-bg: #FF4D2D;
+  --cart-orange-lip: #A81E05;
+  --cart-orange-ink: #FFFFFF;
+  --cart-orange-sub: #FFE4DE;
+
+  --crt-bezel: #1B2042;
+  --crt-glass: #060813;
+  --crt-glass-edge: #03040A;
+  --crt-agent: #00F5A0;
+  --crt-user: #00C8FF;
+  --crt-text: #ECFEFF;
+  --crt-pill-bg: #121736;
+  --crt-pill-border: #2E3878;
+  --crt-pill-ink: #C7D2FE;
+
+  --oled-bg: #060813;
+  --oled-bar: #C8FF00;
+  --oled-wave: #FF2E7E;
+
+  --knob-face-a: #3D468A;
+  --knob-face-b: #1A1F42;
+  --knob-ring: #0B0D1F;
+  --pill-btn-bg: #20264D;
+  --pill-btn-side: #0D1026;
+
+  --paper-bg: #11152B;
+  --paper-ink: #F4F6FF;
+  --paper-muted: #A5B0E8;
+  --paper-rule: #2B3263;
+  --backdrop-scrim: rgba(4, 5, 14, 0.78);
+
+  --shadow-chassis: 0 28px 72px rgba(0, 0, 0, 0.72), inset 0 1px 0 #3D468A, inset 0 -3px 0 #0A0C1C;
+  --shadow-panel-inset: inset 0 2px 8px rgba(0, 0, 0, 0.65), inset 0 -1px 0 #2B3263;
+  --shadow-cart-blue: 0 6px 0 #007699, 0 12px 26px rgba(0, 200, 255, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  --shadow-cart-yellow: 0 6px 0 #789900, 0 12px 26px rgba(200, 255, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  --shadow-cart-mint: 0 6px 0 #008F5D, 0 12px 26px rgba(0, 245, 160, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  --shadow-cart-orange: 0 6px 0 #A81E05, 0 12px 26px rgba(255, 77, 45, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  --shadow-send: 0 5px 0 #A60D4B, 0 10px 24px rgba(255, 46, 126, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-pill-btn: 0 3px 0 #0D1026, 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 #3D468A;
+  --shadow-knob: 0 6px 14px rgba(0, 0, 0, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* MONO Skin — Braun Silver-Chalk & Signal Orange */
+[data-skin='mono'] {
+  --bg-page: #CECECA;
+  --bg-chassis: #E8E8E5;
+  --bg-chassis-raised: #F2F2EF;
+  --bg-panel: #DEDEDB;
+  --bg-well: #FAFAFA;
+  --border-seam: #B8B8B3;
+  --border-highlight: #FFFFFF;
+  --screw-fill: #A8A8A3;
+  --screw-slot: #52524E;
+
+  --ink-primary: #171717;
+  --ink-secondary: #525252;
+  --ink-muted: #737373;
+  --ink-on-accent: #FFFFFF;
+
+  --key-cream-top: #F5F5F3;
+  --key-cream-side: #BDBDB8;
+  --key-cream-ink: #171717;
+  --key-dark-top: #262626;
+  --key-dark-side: #0F0F0F;
+  --key-dark-ink: #F5F5F3;
+  --key-accent-top: #EA580C;
+  --key-accent-side: #9A3412;
+  --key-accent-ink: #FFFFFF;
+
+  --cart-blue-bg: #262626;
+  --cart-blue-lip: #121212;
+  --cart-blue-ink: #F5F5F3;
+  --cart-blue-sub: #D4D4D4;
+
+  --cart-yellow-bg: #D4D4D0;
+  --cart-yellow-lip: #9A9A95;
+  --cart-yellow-ink: #171717;
+  --cart-yellow-sub: #404040;
+
+  --cart-mint-bg: #4A4A48;
+  --cart-mint-lip: #262624;
+  --cart-mint-ink: #F5F5F3;
+  --cart-mint-sub: #D4D4D4;
+
+  --cart-orange-bg: #EA580C;
+  --cart-orange-lip: #9A3412;
+  --cart-orange-ink: #FFFFFF;
+  --cart-orange-sub: #FFEDD5;
+
+  --crt-bezel: #DCDCD8;
+  --crt-glass: #141414;
+  --crt-glass-edge: #0A0A0A;
+  --crt-agent: #EA580C;
+  --crt-user: #A3A3A3;
+  --crt-text: #F5F5F4;
+  --crt-pill-bg: #242424;
+  --crt-pill-border: #3D3D3D;
+  --crt-pill-ink: #E5E5E5;
+
+  --oled-bg: #171717;
+  --oled-bar: #F5F5F3;
+  --oled-wave: #EA580C;
+
+  --knob-face-a: #F5F5F3;
+  --knob-face-b: #A8A8A3;
+  --knob-ring: #63635E;
+  --pill-btn-bg: #E0E0DC;
+  --pill-btn-side: #A3A39E;
+
+  --paper-bg: #FFFFFF;
+  --paper-ink: #171717;
+  --paper-muted: #525252;
+  --paper-rule: #D4D4D0;
+  --backdrop-scrim: rgba(18, 18, 18, 0.58);
+
+  --shadow-chassis: 0 24px 60px rgba(23, 23, 23, 0.2), inset 0 2px 0 #FFFFFF, inset 0 -3px 0 #B8B8B3;
+  --shadow-panel-inset: inset 0 2px 5px rgba(23, 23, 23, 0.1), inset 0 -1px 0 #FFFFFF;
+  --shadow-cart-blue: 0 6px 0 #121212, 0 12px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --shadow-cart-yellow: 0 6px 0 #9A9A95, 0 12px 20px rgba(0, 0, 0, 0.14), inset 0 2px 0 #FFFFFF;
+  --shadow-cart-mint: 0 6px 0 #262624, 0 12px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --shadow-cart-orange: 0 6px 0 #9A3412, 0 12px 20px rgba(154, 52, 18, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+  --shadow-send: 0 5px 0 #9A3412, 0 10px 18px rgba(154, 52, 18, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+  --shadow-pill-btn: 0 3px 0 #A3A39E, 0 5px 10px rgba(0, 0, 0, 0.12), inset 0 1px 0 #FFFFFF;
+  --shadow-knob: 0 6px 12px rgba(0, 0, 0, 0.24), inset 0 2px 2px #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-skin='warm'],
+  [data-skin='dark'],
+  [data-skin='neon'],
+  [data-skin='mono'] {
+    --dur-press: 0ms;
+    --dur-rebound: 0ms;
+    --dur-ui: 0ms;
+    --dur-drawer: 0ms;
+    --dur-counter: 0ms;
+  }
+}
