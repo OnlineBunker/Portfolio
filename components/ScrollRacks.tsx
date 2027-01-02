@@ -41,7 +41,7 @@ const SPEC_HERO_BY_ID: Record<string, SpecHeroMeta> = {
     unit: '0 / 60 HALLUCINATIONS',
     shortTitle: 'Lumi PDF RAG Agent',
     oneLiner: 'Citation-grounded PDF Q&A benchmarked across 60 auto-graded questions.',
-    proofLine: '57/60 correct · 93.3% exact page citations · 4.39 s p50',
+    proofLine: '57/60 correct · 93.3% citation accuracy · 4.39 s p50',
   },
 };
 
@@ -59,7 +59,7 @@ export function ScrollRacks() {
   const [ossRepo, setOssRepo] = useState<string>('All');
   const [ossQuery, setOssQuery] = useState<string>('');
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
-  const [drumValue, setDrumValue] = useState<number>(36);
+  const [drumValue, setDrumValue] = useState<number>(40);
   const [isRolling, setIsRolling] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -126,13 +126,13 @@ export function ScrollRacks() {
     soundEngine.playDetent();
     let current = 0;
     const timer = window.setInterval(() => {
-      current += 3;
-      if (current >= 36) {
-        current = 36;
+      current += 4;
+      if (current >= 40) {
+        current = 40;
         window.clearInterval(timer);
         setIsRolling(false);
         soundEngine.playKeycap(240);
-      } else if (current % 9 === 0) {
+      } else if (current % 8 === 0) {
         soundEngine.playDetent();
       }
       setDrumValue(current);
@@ -260,7 +260,7 @@ export function ScrollRacks() {
                 type="button"
                 className={styles.drumCluster}
                 onClick={handleReplayDrum}
-                aria-label="36 merged pull requests. Click to replay mechanical counter."
+                aria-label="40 merged pull requests. Click to replay mechanical counter."
                 title="Click to roll mechanical odometer"
                 data-cursor="ROLL"
                 data-testid="oss-drum-counter"
@@ -280,7 +280,7 @@ export function ScrollRacks() {
                   Merged Pull Requests
                 </h2>
                 <p className={styles.ossSubline}>
-                  <strong>14</strong> external repositories · <strong>32</strong> Python ·{' '}
+                  <strong>14</strong> external repositories · <strong>36</strong> Python ·{' '}
                   <strong>4</strong> JavaScript
                 </p>
               </div>
@@ -295,7 +295,7 @@ export function ScrollRacks() {
           <div className={styles.ossTrophyRight}>
             <div
               className={styles.ledMatrix}
-              aria-label="36 merged pull requests hardware LED matrix"
+              aria-label="40 merged pull requests hardware LED matrix"
             >
               {allPrDots.map((dot, idx) => (
                 <a
@@ -340,21 +340,21 @@ export function ScrollRacks() {
                 aria-expanded={ledgerOpen}
                 data-testid="oss-ledger-toggle"
               >
-                {ledgerOpen ? 'Hide PR Ledger ↑' : 'Inspect PR Ledger (36) ↓'}
+                {ledgerOpen ? 'Hide PR Ledger ↑' : 'Inspect PR Ledger (40) ↓'}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Optional expandable full 36-PR verifiable ledger */}
+        {/* Optional expandable full 40-PR verifiable ledger */}
         {ledgerOpen ? (
           <div className={styles.ledgerPanel} data-testid="oss-ledger-panel">
             <div className={styles.ossToolbar}>
               <div className={styles.langBtns} role="group" aria-label="Filter PRs by language">
                 {(
                   [
-                    ['All', 36],
-                    ['Python', 32],
+                    ['All', 40],
+                    ['Python', 36],
                     ['JavaScript', 4],
                   ] as const
                 ).map(([lang, count]) => (
@@ -412,7 +412,7 @@ export function ScrollRacks() {
               </div>
 
               <span className={styles.ossCountStatus} aria-live="polite">
-                Showing {visiblePrCount} / 36 merged PRs
+                Showing {visiblePrCount} / 40 merged PRs
               </span>
             </div>
 
@@ -496,7 +496,7 @@ export function ScrollRacks() {
             onClick={openResume}
             data-cursor="PULL"
           >
-            Open Full Dossier &amp; PDF ↗
+            Open Full Dossier &amp; PDF
           </button>
         </div>
 

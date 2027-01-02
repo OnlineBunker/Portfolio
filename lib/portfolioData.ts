@@ -287,7 +287,7 @@ export const CARTRIDGES: readonly ProjectCartridge[] = [
       {
         label: 'Hit@3 / Citations',
         value: '90.0% / 93.3%',
-        context: '54/60 Hit@3 (56/60 Hit@5) · 56/60 exact page citations',
+        context: '54/60 Hit@3 (56/60 Hit@5) · 56/60 citation accuracy',
       },
       {
         label: 'End-to-End Latency',
@@ -299,7 +299,7 @@ export const CARTRIDGES: readonly ProjectCartridge[] = [
     scorecardBars: [
       { label: 'Grounded Answer Correctness (57/60)', valueText: '95.0% vs 20.0% baseline', fillPct: 95 },
       { label: 'Zero-Hallucination Abstention (60/60)', valueText: '0/60 fabricated answers', fillPct: 100 },
-      { label: 'Exact Source Page Citations (56/60)', valueText: '93.3% verified pages', fillPct: 93 },
+      { label: 'Source Citation Accuracy (56/60)', valueText: '93.3% citation accuracy', fillPct: 93 },
       { label: 'Top-3 Chunk Retrieval Hit Rate (54/60)', valueText: '90.0% Hit@3 · 93.3% Hit@5', fillPct: 90 },
     ],
     engineeringWins: [
@@ -325,18 +325,18 @@ export const CARTRIDGES: readonly ProjectCartridge[] = [
     id: 'oss-36',
     slotIndex: 4,
     colorSlot: 'orange',
-    cardTitle: '36 OSS PRs',
+    cardTitle: '40 OSS PRs',
     cardSublabel: 'OPEN SOURCE CONTRIB.',
     badgeText: '14 REPOS',
-    fullTitle: '36 Merged Pull Requests Across 14 External Repositories',
-    tagline: '32 Python + 4 JavaScript upstream bug fixes, autofixers, security checks, and test suites.',
+    fullTitle: '40 Merged Pull Requests Across 14 External Repositories',
+    tagline: '36 Python + 4 JavaScript upstream bug fixes, autofixers, security checks, and test suites.',
     summary:
       'Upstream contributions merged by maintainers across production Python libraries, AI agent sandboxes, scientific ML pipelines, Robot Framework linters, authentication cores, and chat adapters.',
     metrics: [
       {
         label: 'External Merged PRs',
-        value: '36 PRs',
-        context: '32 Python + 4 JavaScript outside OnlineBunker/*',
+        value: '40 PRs',
+        context: '36 Python + 4 JavaScript outside OnlineBunker/*',
       },
       {
         label: 'External Repositories',
@@ -345,8 +345,8 @@ export const CARTRIDGES: readonly ProjectCartridge[] = [
       },
       {
         label: 'Top Repo Clusters',
-        value: '7 + 7 + 3 + 3 + 3',
-        context: 'EvoScientist, DeepLense, Robocop, MCP Memory, social-core',
+        value: '7 + 7 + 6 + 4 + 3',
+        context: 'EvoScientist, DeepLense, social-core, Robocop, MCP Memory',
       },
       {
         label: 'Focus Areas',
@@ -354,28 +354,28 @@ export const CARTRIDGES: readonly ProjectCartridge[] = [
         context: 'Path traversal, NUL-byte keys, LFU eviction, AST --fix rules',
       },
     ],
-    scorecardTitle: 'UPSTREAM MERGED DISTRIBUTION · 36 EXTERNAL PRS',
+    scorecardTitle: 'UPSTREAM MERGED DISTRIBUTION · 40 EXTERNAL PRS',
     scorecardBars: [
       { label: 'AI Agent & Scientific ML Tooling', valueText: '18 PRs (EvoScientist, DeepLense, MCP, Assembly)', fillPct: 92 },
-      { label: 'Core Python Libraries & Data Structures', valueText: '8 PRs (marisa-trie, cacheout, base58, Box, ubelt, ConfigArgParse)', fillPct: 72 },
-      { label: 'Static Analysis & Auth Security', valueText: '6 PRs (robotframework-robocop, python-social-auth)', fillPct: 64 },
-      { label: 'JavaScript Adapters & Web UI', valueText: '4 PRs (RocketChat/EmbeddedChat, SASTxNST)', fillPct: 48 },
+      { label: 'Static Analysis & Auth Security', valueText: '10 PRs (python-social-auth, robotframework-robocop)', fillPct: 78 },
+      { label: 'Core Python Libraries & Data Structures', valueText: '8 PRs (marisa-trie, cacheout, base58, Box, ubelt, ConfigArgParse)', fillPct: 68 },
+      { label: 'JavaScript Adapters & Web UI', valueText: '4 PRs (RocketChat/EmbeddedChat, SASTxNST)', fillPct: 45 },
     ],
     engineeringWins: [
       'Fixed sandbox .. path-traversal bypasses, stream boundary bugs, and partial session deletion in EvoScientist (7 merged PRs) and atomic calibration publishing in ML4SCI/DeepLense-AI-Scientist (7 merged PRs).',
-      'Shipped --fix AST autofixers in MarketSquare/robotframework-robocop (3 PRs), email-confirmation & GitLab allowlist protections in python-social-auth/social-core (3 PRs), and embedded NUL-key fixes in pytries/marisa-trie.',
+      'Shipped --fix AST autofixers in MarketSquare/robotframework-robocop (4 PRs), OAuth/OpenID security fixes in python-social-auth/social-core (6 PRs), and embedded NUL-key fixes in pytries/marisa-trie.',
     ],
     hardLimits: [
       'Counts strictly merged pull requests in repositories owned by external maintainers/orgs (excluding 3 self-merged PRs in personal repositories).',
-      'Measured via GitHub Search API as of 30 Dec 2026.',
+      'Measured via GitHub Search API as of 2 Jan 2027.',
     ],
     stack: ['Python', 'Cython', 'JavaScript', 'pytest', 'AST Autofixers', 'CI / GitHub Actions'],
     repoUrl: 'https://github.com/OnlineBunker',
-    mountLine: 'Mounted [36 OSS PRs] — ask about my favorite upstream bug fixes in social-core, marisa-trie, EvoScientist, or Robocop.',
+    mountLine: 'Mounted [40 OSS PRs] — ask about my favorite upstream bug fixes in social-core, marisa-trie, EvoScientist, or Robocop.',
     promptChips: [
       'Favorite open-source bug you fixed?',
       'What did you fix in social-core?',
-      'Jump to full 36-PR matrix',
+      'Jump to full 40-PR matrix',
     ],
   },
 ];
@@ -414,12 +414,28 @@ export const OSS_REPO_GROUPS: readonly OssRepoGroup[] = [
     ],
   },
   {
+    repo: 'python-social-auth/social-core',
+    repoUrl: 'https://github.com/python-social-auth/social-core',
+    language: 'Python',
+    prCount: 6,
+    summary: 'OAuth/OpenID validation, VK server-side app checks, B2C legacy lookup safety, GitLab confirmed_at allowlists, and confirmed_email protection.',
+    prs: [
+      { repo: 'python-social-auth/social-core', number: 2363, title: 'Validate the Ubuntu One OpenID identity URL', date: '2027-01-01', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2363' },
+      { repo: 'python-social-auth/social-core', number: 2356, title: 'Verify VK app membership server-side in USERMODE=1', date: '2027-01-01', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2356' },
+      { repo: 'python-social-auth/social-core', number: 2352, title: 'Skip shared placeholder subjects in the B2C legacy lookup', date: '2027-01-01', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2352' },
+      { repo: 'python-social-auth/social-core', number: 2360, title: 'Report a Monzo profile without an account description as a response error', date: '2026-12-18', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2360' },
+      { repo: 'python-social-auth/social-core', number: 2349, title: "Honor GitLab's confirmed_at in allowlist checks", date: '2026-12-10', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2349' },
+      { repo: 'python-social-auth/social-core', number: 2341, title: 'Protect the local confirmed_email field from provider profile updates', date: '2026-12-09', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2341' },
+    ],
+  },
+  {
     repo: 'MarketSquare/robotframework-robocop',
     repoUrl: 'https://github.com/MarketSquare/robotframework-robocop',
     language: 'Python',
-    prCount: 3,
-    summary: 'AST --fix auto-remediation rules for section headers and keyword underscores plus suite keyword precedence.',
+    prCount: 4,
+    summary: 'AST --fix auto-remediation rules for undefined arguments, section headers, and keyword underscores plus suite keyword precedence.',
     prs: [
+      { repo: 'MarketSquare/robotframework-robocop', number: 2042, title: 'feat(ARG04): add ${EMPTY} for an undefined argument value with --fix', date: '2027-01-01', language: 'Python', url: 'https://github.com/MarketSquare/robotframework-robocop/pull/2042' },
       { repo: 'MarketSquare/robotframework-robocop', number: 2023, title: 'feat(ORD03): move a section header to its recommended place with --fix', date: '2026-12-29', language: 'Python', url: 'https://github.com/MarketSquare/robotframework-robocop/pull/2023' },
       { repo: 'MarketSquare/robotframework-robocop', number: 2021, title: 'feat(NAME04): replace underscores in keyword names with --fix', date: '2026-12-29', language: 'Python', url: 'https://github.com/MarketSquare/robotframework-robocop/pull/2021' },
       { repo: 'MarketSquare/robotframework-robocop', number: 2020, title: 'fix(KW06): a keyword from the suite file wins over the same name in resources', date: '2026-12-29', language: 'Python', url: 'https://github.com/MarketSquare/robotframework-robocop/pull/2020' },
@@ -435,18 +451,6 @@ export const OSS_REPO_GROUPS: readonly OssRepoGroup[] = [
       { repo: 'doobidoo/mcp-memory-service', number: 2063, title: 'fix(dashboard): keep long-operation failures on the status island', date: '2026-11-17', language: 'Python', url: 'https://github.com/doobidoo/mcp-memory-service/pull/2063' },
       { repo: 'doobidoo/mcp-memory-service', number: 2033, title: 'feat(dashboard): report backups to the status island (#2005)', date: '2026-11-16', language: 'Python', url: 'https://github.com/doobidoo/mcp-memory-service/pull/2033' },
       { repo: 'doobidoo/mcp-memory-service', number: 1977, title: 'feat(dashboard): filter tag management by minimum use count', date: '2026-11-12', language: 'Python', url: 'https://github.com/doobidoo/mcp-memory-service/pull/1977' },
-    ],
-  },
-  {
-    repo: 'python-social-auth/social-core',
-    repoUrl: 'https://github.com/python-social-auth/social-core',
-    language: 'Python',
-    prCount: 3,
-    summary: 'OAuth profile response error handling, GitLab confirmed_at allowlists, and local confirmed_email protection.',
-    prs: [
-      { repo: 'python-social-auth/social-core', number: 2360, title: 'Report a Monzo profile without an account description as a response error', date: '2026-12-18', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2360' },
-      { repo: 'python-social-auth/social-core', number: 2349, title: "Honor GitLab's confirmed_at in allowlist checks", date: '2026-12-10', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2349' },
-      { repo: 'python-social-auth/social-core', number: 2341, title: 'Protect the local confirmed_email field from provider profile updates', date: '2026-12-09', language: 'Python', url: 'https://github.com/python-social-auth/social-core/pull/2341' },
     ],
   },
   {

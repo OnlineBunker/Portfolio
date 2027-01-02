@@ -22,7 +22,7 @@ function ScrollHandle() {
         data-testid="scroll-racks-btn"
       >
         <span className={styles.cueDot} aria-hidden="true" />
-        SCROLL FOR SYSTEM RACKS &amp; 36 MERGED PRS ↓
+        SCROLL FOR SYSTEM RACKS &amp; 40 MERGED PRS ↓
         <span className={styles.cueDot} aria-hidden="true" />
       </button>
     </div>

@@ -58,6 +58,24 @@
   white-space: nowrap;
 }
 
+.nameplateFull {
+  display: none;
+}
+
+.nameplateShort {
+  display: inline;
+}
+
+@media (min-width: 560px) {
+  .nameplateFull {
+    display: inline;
+  }
+
+  .nameplateShort {
+    display: none;
+  }
+}
+
 .modeReadout {
   color: var(--key-accent-top);
   flex-shrink: 0;

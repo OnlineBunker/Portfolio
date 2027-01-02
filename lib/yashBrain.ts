@@ -36,7 +36,7 @@ export function buildYashSystemPrompt(
     '1. llm-inference-engine: From-scratch Qwen2.5 decoder & quantization engine in PyTorch + Triton from raw .safetensors weights. 0.000e+00 FP32 parity vs HuggingFace, 12.75x KV-cache decode speedup (809.16 -> 63.48 ms/tok), 1.59x continuous batching throughput & -65.6% peak KV RAM (4.33 MB vs 12.58 MB across 8 prompts), and 47.03x custom Triton PagedAttention kernel on NVIDIA L4 (9.69 -> 0.21 ms) + 7.03x W4A16 g=64 GEMV (104 GB/s). 81/81 GPU tests green. Honest limit: Python host launch overhead (~25-35ms across 168 layers) outweighed raw 4ms GPU compute on 0.5B INT8 decode.',
     '2. Agent Forge: Multi-agent systems compiler (1st Place among 20+ teams at CodeSpire Hackathon). Compiles 1 spec.json IR to 4 targets (LangGraph, CrewAI, OpenAI Agents SDK, Google ADK) with Pydantic v2 + BFS graph validation, AST spec-to-code isomorphism (0/30 -> 30/30), up to 2 SSE self-repair retries, and isolated python -I subprocess dry-runs (68.4ms p50). Live at https://agent-forge-zeta.vercel.app.',
     '3. Lumi: Citation-grounded PDF RAG Q&A agent. Replaced ChromaDB/LangChain with PyMuPDF + unit-normalized float32 NumPy .npz cosine store + batched Gemini embeddings. 60-question benchmark across 3 PDFs: 95.0% (57/60) correctness vs 20.0% baseline, 0/60 hallucinations, 90.0% Hit@3, 93.3% citation accuracy, 4.39s median latency. Live at https://lumi-wine-gamma.vercel.app.',
-    'Open Source: 36 merged pull requests across 14 external repositories (32 Python, 4 JavaScript), including EvoScientist (7 PRs), ML4SCI/DeepLense-AI-Scientist (7 PRs), MarketSquare/robotframework-robocop (3 PRs), doobidoo/mcp-memory-service (3 PRs), python-social-auth/social-core (3 PRs), pytries/marisa-trie, dgilland/cacheout, keis/base58, cdgriffith/Box, ConfigArgParse, ubelt, RocketChat/EmbeddedChat.',
+    'Open Source: 40 merged pull requests across 14 external repositories (36 Python, 4 JavaScript), including EvoScientist (7 PRs), ML4SCI/DeepLense-AI-Scientist (7 PRs), MarketSquare/robotframework-robocop (4 PRs), doobidoo/mcp-memory-service (3 PRs), python-social-auth/social-core (6 PRs), pytries/marisa-trie, dgilland/cacheout, keis/base58, cdgriffith/Box, ConfigArgParse, ubelt, RocketChat/EmbeddedChat.',
     `Internships: ${EXPERIENCE_ROLES.map((r) => `${r.role} at ${r.company} (${r.period}, ${r.location}): ${r.bullets.join(' ')}`).join(' | ')}`,
     `Personal & Recognition: ${RECOGNITION_BADGES.map((b) => `${b.title} — ${b.detail}`).join(' | ')}. Yes, I play baseball at the national level, won National Yoga Champion, and got NDA-153 Recommended (AIR 500, top ~0.1%).`,
     `Skills: ${SKILL_GROUPS.map((g) => `${g.category}: ${g.items}`).join(' | ')}`,
@@ -55,7 +55,7 @@ export function generateLocalYashReply(
     : undefined;
 
   if (!q) {
-    return "Drop a question — ask about my Triton inference engine, Agent Forge, Lumi, my 36 open-source PRs, or life outside code.";
+    return "Drop a question — ask about my Triton inference engine, Agent Forge, Lumi, my 40 open-source PRs, or life outside code.";
   }
 
   if (/^(hi|hey|hello|yo|sup|namaste)\b/.test(q)) {
@@ -68,7 +68,7 @@ export function generateLocalYashReply(
 
   if (q.includes('who are you') || q.includes('about you') || q.includes('introduce') || q === 'whoami') {
     return mode === 'tech'
-      ? "I'm Yash Dhankhar, a CS & AI undergrad at Newton School of Technology (Rishihood University) focused on ML systems from raw weights up — custom Triton CUDA kernels, AST-verified agent compilers, cited RAG, and 36 merged upstream OSS pull requests."
+      ? "I'm Yash Dhankhar, a CS & AI undergrad at Newton School of Technology (Rishihood University) focused on ML systems from raw weights up — custom Triton CUDA kernels, AST-verified agent compilers, cited RAG, and 40 merged upstream OSS pull requests."
       : "I'm Yash Dhankhar — CS & AI undergrad from New Delhi. When I'm not writing Triton GPU kernels or shipping full-stack AI apps, I'm probably on a baseball field or practicing yoga (competed nationally in both, plus NDA-153 Recommended AIR 500).";
   }
 
@@ -105,11 +105,11 @@ export function generateLocalYashReply(
     if (q.includes('chroma') || q.includes('numpy') || q.includes('miss')) {
       return "I ripped ChromaDB and LangChain out of Lumi and switched to in-memory PyMuPDF + unit-normalized float32 cosine similarity in a raw NumPy .npz file — faster cold starts, zero vector-DB service, 516 ms retrieval. All 3/60 misses happened on one dense 9-page audit PDF where Lumi abstained cleanly instead of hallucinating (0/60 hallucinations).";
     }
-    return "Lumi is my citation-grounded PDF Q&A agent: on a 60-question auto-graded benchmark across 3 PDFs, it scored 95.0% (57/60) answer correctness vs 20.0% without retrieval, 0/60 hallucinations, and 93.3% exact page citation accuracy at 4.39 s median latency.";
+    return "Lumi is my citation-grounded PDF Q&A agent: on a 60-question auto-graded benchmark across 3 PDFs, it scored 95.0% (57/60) answer correctness vs 20.0% without retrieval, 0/60 hallucinations, and 93.3% citation accuracy at 4.39 s median latency.";
   }
 
-  if (q.includes('oss') || q.includes('open source') || q.includes('open-source') || q.includes('36') || q.includes('pr') || q.includes('social-core') || q.includes('marisa') || q.includes('robocop')) {
-    return "I've landed 36 merged pull requests across 14 external repos (32 Python, 4 JS) — including 7 sandbox/streaming fixes in EvoScientist, 7 atomic calibration & test fixes in ML4SCI/DeepLense, 3 AST --fix rules in robotframework-robocop, 3 OAuth security fixes in python-social-auth/social-core, and an embedded NUL-byte key fix in pytries/marisa-trie.";
+  if (q.includes('oss') || q.includes('open source') || q.includes('open-source') || q.includes('40') || q.includes('36') || q.includes('pr') || q.includes('social-core') || q.includes('marisa') || q.includes('robocop')) {
+    return "I've landed 40 merged pull requests across 14 external repos (36 Python, 4 JS) — including 7 sandbox/streaming fixes in EvoScientist, 7 atomic calibration & test fixes in ML4SCI/DeepLense, 4 AST --fix rules in robotframework-robocop, 6 OAuth/OpenID security fixes in python-social-auth/social-core, and an embedded NUL-byte key fix in pytries/marisa-trie.";
   }
 
   if (q.includes('stack') || q.includes('skill') || q.includes('tech') || q.includes('language')) {
@@ -129,7 +129,7 @@ export function generateLocalYashReply(
   }
 
   if (q.includes('project') || q.includes('view projects') || q.includes('built')) {
-    return "My top three builds are LLM Engine (47.03x Triton L4 kernel & -65.6% paged KV RAM), Agent Forge (1st-place multi-agent compiler across 4 SDKs with 100% AST isomorphism), and Lumi (95% accurate PDF RAG with 0/60 hallucinations) — plus 36 merged upstream OSS PRs. Click any cartridge on the left to inspect it!";
+    return "My top three builds are LLM Engine (47.03x Triton L4 kernel & -65.6% paged KV RAM), Agent Forge (1st-place multi-agent compiler across 4 SDKs with 100% AST isomorphism), and Lumi (95% accurate PDF RAG with 0/60 hallucinations) — plus 40 merged upstream OSS PRs. Click any cartridge on the left to inspect it!";
   }
 
   if (mounted) {
@@ -137,6 +137,6 @@ export function generateLocalYashReply(
   }
 
   return mode === 'tech'
-    ? "I focus on verifiable AI engineering: custom Triton GPU kernels (47.03x PagedAttention), AST-checked multi-agent compilation (30/30 isomorphism), cited RAG (95% accuracy, 0/60 hallucinations), and 36 merged upstream PRs. Ask me to drill into any of those."
+    ? "I focus on verifiable AI engineering: custom Triton GPU kernels (47.03x PagedAttention), AST-checked multi-agent compilation (30/30 isomorphism), cited RAG (95% accuracy, 0/60 hallucinations), and 40 merged upstream PRs. Ask me to drill into any of those."
     : "I build AI systems end-to-end — from PyTorch/Triton inference kernels to Agent Forge, Lumi, and 36 open-source PRs. Try asking about a specific project, my internships, or hobbies like baseball and yoga!";
 }
