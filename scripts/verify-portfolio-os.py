@@ -204,12 +204,17 @@ def main() -> int:
             p1440.wait_for_timeout(120)
             check(p1440.locator('[data-testid="resume-modal"]').count() == 0, "1440px: Escape closes inline resume modal")
 
-            # Lower Scroll Racks: 36 PRs filter + Copy Email keycap
-            check(p1440.locator('[data-testid="oss-pr-link"]').count() == 36, "1440px: OSS rack renders all 36 external PR links")
+            # Lower Scroll Racks: 036 mechanical trophy + expandable 36-PR ledger + Copy Email
+            check("036" in p1440.get_by_test_id("oss-drum-counter").inner_text().replace("\n", ""), "1440px: OSS mechanical drum counter displays 036")
+            p1440.get_by_test_id("oss-ledger-toggle").click()
+            p1440.wait_for_timeout(120)
+            check(p1440.locator('[data-testid="oss-pr-link"]').count() == 36, "1440px: OSS ledger renders all 36 external PR links")
             p1440.get_by_test_id("oss-lang-javascript").click()
             p1440.wait_for_timeout(100)
             check(p1440.locator('[data-testid="oss-pr-link"]').count() == 4, "1440px: OSS JavaScript filter -> 4 PRs")
             p1440.get_by_test_id("oss-lang-all").click()
+            p1440.wait_for_timeout(100)
+            p1440.get_by_test_id("oss-ledger-toggle").click()
             p1440.wait_for_timeout(100)
 
             p1440.get_by_test_id("copy-email-btn").click()

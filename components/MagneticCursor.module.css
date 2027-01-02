@@ -23,11 +23,12 @@
 }
 
 .cursorRoot[data-active='true'] .ring {
-  margin-left: -26px;
-  margin-top: -16px;
-  height: 32px;
+  margin-left: 14px;
+  margin-top: 14px;
+  height: 24px;
+  padding: 0 8px;
   background-color: var(--key-accent-top);
-  box-shadow: 0 4px 14px rgba(240, 90, 40, 0.35);
+  box-shadow: 0 4px 12px rgba(240, 90, 40, 0.32);
 }
 
 .cursorRoot[data-pressed='true'] .ring {

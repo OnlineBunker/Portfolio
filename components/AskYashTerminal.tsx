@@ -48,7 +48,13 @@ export function AskYashTerminal() {
     }
   }, []);
 
+  const didMountRef = useRef<boolean>(false);
+
   useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
     scrollScreenToBottom();
   }, [turns, scrollScreenToBottom]);
 

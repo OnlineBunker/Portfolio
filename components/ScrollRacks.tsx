@@ -8,11 +8,42 @@ import {
   EXPERIENCE_ROLES,
   OSS_REPO_GROUPS,
   RECOGNITION_BADGES,
-  SKILL_GROUPS,
 } from '../lib/portfolioData';
 import { soundEngine } from '../lib/soundEngine';
 import { useHardware } from './HardwareProvider';
 import styles from './ScrollRacks.module.css';
+
+interface SpecHeroMeta {
+  readonly figure: string;
+  readonly unit: string;
+  readonly shortTitle: string;
+  readonly oneLiner: string;
+  readonly proofLine: string;
+}
+
+const SPEC_HERO_BY_ID: Record<string, SpecHeroMeta> = {
+  'llm-inference-engine': {
+    figure: '47.03×',
+    unit: 'TRITON PAGEDATTN · L4',
+    shortTitle: 'LLM Inference Engine',
+    oneLiner: 'From-scratch Qwen2.5 runtime in PyTorch & Triton with paged KV-cache.',
+    proofLine: '12.75× decode · -65.6% KV RAM · 0.000e+00 parity',
+  },
+  'agent-forge': {
+    figure: '1st',
+    unit: 'CODESPIRE · 20+ TEAMS',
+    shortTitle: 'Agent Forge Compiler',
+    oneLiner: 'Visual IR compiler targeting LangGraph, CrewAI, OpenAI Agents & Google ADK.',
+    proofLine: '4 SDKs · 0%→100% AST isomorphism · 68.42 ms sandbox',
+  },
+  lumi: {
+    figure: '95.0%',
+    unit: '0 / 60 HALLUCINATIONS',
+    shortTitle: 'Lumi PDF RAG Agent',
+    oneLiner: 'Citation-grounded PDF Q&A benchmarked across 60 auto-graded questions.',
+    proofLine: '57/60 correct · 93.3% exact page citations · 4.39 s p50',
+  },
+};
 
 export function ScrollRacks() {
   const {
@@ -23,10 +54,13 @@ export function ScrollRacks() {
     jumpToSection,
   } = useHardware();
 
+  const [ledgerOpen, setLedgerOpen] = useState<boolean>(false);
   const [ossLang, setOssLang] = useState<'All' | 'Python' | 'JavaScript'>('All');
   const [ossRepo, setOssRepo] = useState<string>('All');
   const [ossQuery, setOssQuery] = useState<string>('');
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+  const [drumValue, setDrumValue] = useState<number>(36);
+  const [isRolling, setIsRolling] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,6 +84,20 @@ export function ScrollRacks() {
     return () => io.disconnect();
   }, []);
 
+  const allPrDots = useMemo(() => {
+    return OSS_REPO_GROUPS.flatMap((group) =>
+      group.prs.map((pr) => ({
+        repo: group.repo,
+        language: group.language,
+        number: pr.number,
+        title: pr.title,
+        url: pr.url,
+      }))
+    );
+  }, []);
+
+  const topRepoBadges = useMemo(() => OSS_REPO_GROUPS.slice(0, 5), []);
+
   const filteredOssGroups = useMemo(() => {
     const q = ossQuery.trim().toLowerCase();
     return OSS_REPO_GROUPS.filter((g) => (ossLang === 'All' ? true : g.language === ossLang))
@@ -72,6 +120,25 @@ export function ScrollRacks() {
     [filteredOssGroups]
   );
 
+  const handleReplayDrum = () => {
+    if (isRolling) return;
+    setIsRolling(true);
+    soundEngine.playDetent();
+    let current = 0;
+    const timer = window.setInterval(() => {
+      current += 3;
+      if (current >= 36) {
+        current = 36;
+        window.clearInterval(timer);
+        setIsRolling(false);
+        soundEngine.playKeycap(240);
+      } else if (current % 9 === 0) {
+        soundEngine.playDetent();
+      }
+      setDrumValue(current);
+    }, 28);
+  };
+
   const handleCopyEmail = async () => {
     soundEngine.playKeycap(245);
     try {
@@ -84,10 +151,11 @@ export function ScrollRacks() {
   };
 
   const projectCartridges = CARTRIDGES.slice(0, 3);
+  const drumDigits = String(drumValue).padStart(3, '0').split('');
 
   return (
     <div ref={containerRef} className={styles.racksWrap}>
-      {/* RACK 01: WORK — 3 Flagship System Modules */}
+      {/* RACK 01: WORK — 3 Clean Hardware Spec Plates */}
       <section
         id="work"
         className={styles.rackPlate}
@@ -97,21 +165,22 @@ export function ScrollRacks() {
       >
         <div className={styles.rackHeader}>
           <div>
-            <span className={styles.rackEyebrow}>RACK 01 // FLAGSHIP SYSTEMS</span>
+            <span className={styles.rackEyebrow}>01 // SELECTED SYSTEMS</span>
             <h2 id="rack-work-heading" className={styles.rackTitle}>
-              Built from raw weights, ASTs, and vectors up.
+              Three builds. One undeniable number each.
             </h2>
           </div>
-          <span className={styles.rackBadge}>3 PRODUCTION BUILDS</span>
+          <span className={styles.rackBadge}>CLICK ANY PLATE FOR FULL SPECS</span>
         </div>
 
         <div className={styles.projectsGrid}>
           {projectCartridges.map((proj) => {
             const isMounted = mountedProjectId === proj.id;
+            const meta = SPEC_HERO_BY_ID[proj.id];
             return (
               <article
                 key={proj.id}
-                className={styles.projectModule}
+                className={styles.specPlate}
                 data-slot={proj.colorSlot}
               >
                 <div className={styles.moduleColorStrip} data-slot={proj.colorSlot}>
@@ -119,47 +188,22 @@ export function ScrollRacks() {
                   <span>{proj.badgeText}</span>
                 </div>
 
-                <div className={styles.moduleBody}>
-                  <h3 className={styles.moduleTitle}>{proj.fullTitle}</h3>
-                  <p className={styles.moduleTagline}>{proj.tagline}</p>
-
-                  <div className={styles.moduleMetrics}>
-                    {proj.metrics.map((m) => (
-                      <div key={m.label} className={styles.miniMetric}>
-                        <span className={styles.miniMetricLabel}>{m.label}</span>
-                        <strong className={styles.miniMetricVal}>{m.value}</strong>
-                        <span className={styles.miniMetricCtx}>{m.context}</span>
-                      </div>
-                    ))}
+                <div className={styles.specBody}>
+                  <div className={styles.heroFigureBlock}>
+                    <strong className={styles.heroFigure} data-slot={proj.colorSlot}>
+                      {meta?.figure ?? proj.metrics[0]?.value}
+                    </strong>
+                    <span className={styles.heroUnit}>
+                      {meta?.unit ?? proj.metrics[0]?.label}
+                    </span>
                   </div>
 
-                  {/* Conclusive Static Hardware Scorecard Widget */}
-                  <div className={styles.scorecardBox}>
-                    <span className={styles.scorecardHeading}>{proj.scorecardTitle}</span>
-                    {proj.scorecardBars.map((bar) => (
-                      <div key={bar.label} className={styles.scoreRow}>
-                        <div className={styles.scoreRowTop}>
-                          <span>{bar.label}</span>
-                          <strong>{bar.valueText}</strong>
-                        </div>
-                        <div className={styles.scoreBarBg}>
-                          <div
-                            className={styles.scoreBarFill}
-                            data-slot={proj.colorSlot}
-                            style={{ width: `${bar.fillPct}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
+                  <div>
+                    <h3 className={styles.moduleTitle}>{meta?.shortTitle ?? proj.fullTitle}</h3>
+                    <p className={styles.moduleTagline}>{meta?.oneLiner ?? proj.tagline}</p>
                   </div>
 
-                  <div className={styles.stackChips}>
-                    {proj.stack.map((s) => (
-                      <span key={s} className={styles.stackTag}>
-                        {s}
-                      </span>
-                    ))}
-                  </div>
+                  <p className={styles.proofStrip}>{meta?.proofLine ?? proj.badgeText}</p>
                 </div>
 
                 <div className={styles.moduleFooter}>
@@ -169,7 +213,7 @@ export function ScrollRacks() {
                     onClick={() => openProjectDrawer(proj.id)}
                     data-cursor="OPEN"
                   >
-                    Full Specs
+                    Full Specs →
                   </button>
                   <button
                     type="button"
@@ -190,17 +234,9 @@ export function ScrollRacks() {
                       rel="noopener noreferrer"
                       className={styles.moduleExtBtn}
                     >
-                      {proj.liveLabel ?? 'Live'} ↗
+                      Live ↗
                     </a>
                   ) : null}
-                  <a
-                    href={proj.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.moduleExtBtn}
-                  >
-                    Code ↗
-                  </a>
                 </div>
               </article>
             );
@@ -208,7 +244,7 @@ export function ScrollRacks() {
         </div>
       </section>
 
-      {/* RACK 02: OSS — 36 Merged Pull Requests Matrix */}
+      {/* RACK 02: OSS — Oversized Mechanical Trophy Counter */}
       <section
         id="oss"
         className={styles.rackPlate}
@@ -216,142 +252,230 @@ export function ScrollRacks() {
         data-revealed="false"
         aria-labelledby="rack-oss-heading"
       >
-        <div className={styles.rackHeader}>
-          <div>
-            <span className={styles.rackEyebrow}>RACK 02 // UPSTREAM OPEN SOURCE</span>
-            <h2 id="rack-oss-heading" className={styles.rackTitle}>
-              36 merged pull requests across 14 external repositories.
-            </h2>
-          </div>
-          <span className={styles.rackBadge}>32 PYTHON · 4 JAVASCRIPT</span>
-        </div>
-
-        <div className={styles.ossToolbar}>
-          <div className={styles.langBtns} role="group" aria-label="Filter PRs by language">
-            {(
-              [
-                ['All', 36],
-                ['Python', 32],
-                ['JavaScript', 4],
-              ] as const
-            ).map(([lang, count]) => (
+        <div className={styles.ossTrophyLayout}>
+          <div className={styles.ossTrophyLeft}>
+            <span className={styles.rackEyebrow}>02 // OPEN SOURCE IMPACT</span>
+            <div className={styles.drumRow}>
               <button
-                key={lang}
                 type="button"
-                className={styles.filterBtn}
-                data-active={ossLang === lang ? 'true' : 'false'}
-                onClick={() => {
-                  soundEngine.playDetent();
-                  setOssLang(lang);
-                  setOssRepo('All');
-                }}
-                data-testid={`oss-lang-${lang.toLowerCase()}`}
+                className={styles.drumCluster}
+                onClick={handleReplayDrum}
+                aria-label="36 merged pull requests. Click to replay mechanical counter."
+                title="Click to roll mechanical odometer"
+                data-cursor="ROLL"
+                data-testid="oss-drum-counter"
               >
-                {lang} ({count})
+                {drumDigits.map((digit, idx) => (
+                  <span
+                    key={idx}
+                    className={idx === 2 ? styles.drumDigitAccent : styles.drumDigit}
+                  >
+                    {digit}
+                  </span>
+                ))}
               </button>
-            ))}
+
+              <div className={styles.ossHeadlineWrap}>
+                <h2 id="rack-oss-heading" className={styles.ossHeadline}>
+                  Merged Pull Requests
+                </h2>
+                <p className={styles.ossSubline}>
+                  <strong>14</strong> external repositories · <strong>32</strong> Python ·{' '}
+                  <strong>4</strong> JavaScript
+                </p>
+              </div>
+            </div>
+
+            <p className={styles.ossCaption}>
+              Upstream bug fixes, AST auto-remediation rules, OAuth edge cases, and calibration
+              pipelines shipped across active open-source projects.
+            </p>
           </div>
 
-          <div className={styles.ossInputs}>
-            <label htmlFor="oss-repo-select" className="sr-only">
-              Filter pull requests by repository
-            </label>
-            <select
-              id="oss-repo-select"
-              value={ossRepo}
-              onChange={(e) => {
-                soundEngine.playDetent();
-                setOssRepo(e.target.value);
-              }}
-              className={styles.repoSelect}
-              data-testid="oss-repo-select"
+          <div className={styles.ossTrophyRight}>
+            <div
+              className={styles.ledMatrix}
+              aria-label="36 merged pull requests hardware LED matrix"
             >
-              <option value="All">All 14 repositories</option>
-              {OSS_REPO_GROUPS.map((g) => (
-                <option key={g.repo} value={g.repo}>
-                  {g.repo} ({g.prCount})
-                </option>
+              {allPrDots.map((dot, idx) => (
+                <a
+                  key={dot.url}
+                  href={dot.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    dot.language === 'JavaScript' ? styles.ledDotJs : styles.ledDotPy
+                  }
+                  style={{ opacity: 0.55 + ((idx * 7) % 5) * 0.11 }}
+                  title={`#${dot.number} · ${dot.repo} — ${dot.title}`}
+                  aria-label={`PR #${dot.number} in ${dot.repo}: ${dot.title}`}
+                />
               ))}
-            </select>
+            </div>
 
-            <label htmlFor="oss-search-box" className="sr-only">
-              Search pull requests
-            </label>
-            <input
-              id="oss-search-box"
-              type="search"
-              value={ossQuery}
-              onChange={(e) => setOssQuery(e.target.value)}
-              placeholder="Search repo, #PR, or fix..."
-              className={styles.searchBox}
-              data-testid="oss-search-input"
-            />
-          </div>
-
-          <span className={styles.ossCountStatus} aria-live="polite">
-            Showing {visiblePrCount} / 36 merged PRs
-          </span>
-        </div>
-
-        {filteredOssGroups.length === 0 ? (
-          <div className={styles.emptyBox}>
-            <p>No pull requests match that filter.</p>
-            <button
-              type="button"
-              className={styles.resetFilterBtn}
-              onClick={() => {
-                soundEngine.playKeycap(215);
-                setOssLang('All');
-                setOssRepo('All');
-                setOssQuery('');
-              }}
-              data-testid="oss-reset-btn"
-            >
-              Reset Filter
-            </button>
-          </div>
-        ) : (
-          <div className={styles.ossGroupsGrid}>
-            {filteredOssGroups.map((group) => (
-              <div key={group.repo} className={styles.ossRepoCard}>
-                <div className={styles.ossRepoTop}>
+            <div className={styles.ossBadgesRow}>
+              <div className={styles.repoPills}>
+                {topRepoBadges.map((g) => (
                   <a
-                    href={group.repoUrl}
+                    key={g.repo}
+                    href={g.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.ossRepoName}
+                    className={styles.repoPill}
                   >
-                    {group.repo} ↗
+                    <span>{g.repo.split('/')[1] ?? g.repo}</span>
+                    <strong>{g.prCount}</strong>
                   </a>
-                  <span className={styles.ossRepoLang}>
-                    {group.language} · {group.prs.length}
-                  </span>
-                </div>
-                <p className={styles.ossRepoDesc}>{group.summary}</p>
-                <ul className={styles.prRows}>
-                  {group.prs.map((pr) => (
-                    <li key={pr.url}>
+                ))}
+                <span className={styles.repoPillMore}>+9 repos</span>
+              </div>
+
+              <button
+                type="button"
+                className={styles.ledgerToggleBtn}
+                onClick={() => {
+                  soundEngine.playDetent();
+                  setLedgerOpen((prev) => !prev);
+                }}
+                aria-expanded={ledgerOpen}
+                data-testid="oss-ledger-toggle"
+              >
+                {ledgerOpen ? 'Hide PR Ledger ↑' : 'Inspect PR Ledger (36) ↓'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Optional expandable full 36-PR verifiable ledger */}
+        {ledgerOpen ? (
+          <div className={styles.ledgerPanel} data-testid="oss-ledger-panel">
+            <div className={styles.ossToolbar}>
+              <div className={styles.langBtns} role="group" aria-label="Filter PRs by language">
+                {(
+                  [
+                    ['All', 36],
+                    ['Python', 32],
+                    ['JavaScript', 4],
+                  ] as const
+                ).map(([lang, count]) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    className={styles.filterBtn}
+                    data-active={ossLang === lang ? 'true' : 'false'}
+                    onClick={() => {
+                      soundEngine.playDetent();
+                      setOssLang(lang);
+                      setOssRepo('All');
+                    }}
+                    data-testid={`oss-lang-${lang.toLowerCase()}`}
+                  >
+                    {lang} ({count})
+                  </button>
+                ))}
+              </div>
+
+              <div className={styles.ossInputs}>
+                <label htmlFor="oss-repo-select" className="sr-only">
+                  Filter pull requests by repository
+                </label>
+                <select
+                  id="oss-repo-select"
+                  value={ossRepo}
+                  onChange={(e) => {
+                    soundEngine.playDetent();
+                    setOssRepo(e.target.value);
+                  }}
+                  className={styles.repoSelect}
+                  data-testid="oss-repo-select"
+                >
+                  <option value="All">All 14 repositories</option>
+                  {OSS_REPO_GROUPS.map((g) => (
+                    <option key={g.repo} value={g.repo}>
+                      {g.repo} ({g.prCount})
+                    </option>
+                  ))}
+                </select>
+
+                <label htmlFor="oss-search-box" className="sr-only">
+                  Search pull requests
+                </label>
+                <input
+                  id="oss-search-box"
+                  type="search"
+                  value={ossQuery}
+                  onChange={(e) => setOssQuery(e.target.value)}
+                  placeholder="Search repo, #PR, or fix..."
+                  className={styles.searchBox}
+                  data-testid="oss-search-input"
+                />
+              </div>
+
+              <span className={styles.ossCountStatus} aria-live="polite">
+                Showing {visiblePrCount} / 36 merged PRs
+              </span>
+            </div>
+
+            {filteredOssGroups.length === 0 ? (
+              <div className={styles.emptyBox}>
+                <p>No pull requests match that filter.</p>
+                <button
+                  type="button"
+                  className={styles.resetFilterBtn}
+                  onClick={() => {
+                    soundEngine.playKeycap(215);
+                    setOssLang('All');
+                    setOssRepo('All');
+                    setOssQuery('');
+                  }}
+                  data-testid="oss-reset-btn"
+                >
+                  Reset Filter
+                </button>
+              </div>
+            ) : (
+              <div className={styles.ossGroupsGrid}>
+                {filteredOssGroups.map((group) => (
+                  <div key={group.repo} className={styles.ossRepoCard}>
+                    <div className={styles.ossRepoTop}>
                       <a
-                        href={pr.url}
+                        href={group.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={styles.prAnchor}
-                        data-testid="oss-pr-link"
+                        className={styles.ossRepoName}
                       >
-                        <span className={styles.prNumber}>#{pr.number}</span>
-                        <span className={styles.prTitle}>{pr.title}</span>
-                        <span className={styles.prDate}>{pr.date}</span>
+                        {group.repo} ↗
                       </a>
-                    </li>
-                  ))}
-                </ul>
+                      <span className={styles.ossRepoLang}>
+                        {group.language} · {group.prs.length}
+                      </span>
+                    </div>
+                    <ul className={styles.prRows}>
+                      {group.prs.map((pr) => (
+                        <li key={pr.url}>
+                          <a
+                            href={pr.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.prAnchor}
+                            data-testid="oss-pr-link"
+                          >
+                            <span className={styles.prNumber}>#{pr.number}</span>
+                            <span className={styles.prTitle}>{pr.title}</span>
+                            <span className={styles.prDate}>{pr.date}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
-        )}
+        ) : null}
       </section>
 
-      {/* RACK 03: EXP — Work History, Education & Athletics */}
+      {/* RACK 03: EXP — 10-Second Editorial Living Resume */}
       <section
         id="exp"
         className={styles.rackPlate}
@@ -361,9 +485,9 @@ export function ScrollRacks() {
       >
         <div className={styles.rackHeader}>
           <div>
-            <span className={styles.rackEyebrow}>RACK 03 // EXPERIENCE &amp; BACKGROUND</span>
+            <span className={styles.rackEyebrow}>03 // LIVING RESUME</span>
             <h2 id="rack-exp-heading" className={styles.rackTitle}>
-              Internships, university, and national competition.
+              Experience, Education &amp; Honors.
             </h2>
           </div>
           <button
@@ -372,79 +496,45 @@ export function ScrollRacks() {
             onClick={openResume}
             data-cursor="PULL"
           >
-            Open Inline Resume
+            Open Full Dossier &amp; PDF ↗
           </button>
         </div>
 
-        <div className={styles.expColumns}>
-          <div className={styles.rolesStack}>
-            {EXPERIENCE_ROLES.map((role) => (
-              <article key={role.company} className={styles.roleCard}>
-                <div className={styles.roleCardTop}>
-                  <div>
-                    <h3 className={styles.roleTitle}>{role.role}</h3>
-                    <p className={styles.roleCompany}>
-                      {role.company} · {role.location}
-                    </p>
-                  </div>
-                  <span className={styles.rolePeriod}>{role.period}</span>
-                </div>
-                <ul className={styles.roleBullets}>
-                  {role.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                <div className={styles.stackChips}>
-                  {role.stack.map((s) => (
-                    <span key={s} className={styles.stackTag}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className={styles.sideCardsStack}>
-            <div className={styles.roleCard}>
-              <span className={styles.scorecardHeading}>EDUCATION</span>
-              <h3 className={styles.roleTitle}>{EDUCATION_DATA.degree}</h3>
-              <p className={styles.roleCompany}>{EDUCATION_DATA.school}</p>
-              <span className={styles.rolePeriod}>
-                {EDUCATION_DATA.period} · {EDUCATION_DATA.location}
-              </span>
-              <p className={styles.ossRepoDesc}>
-                Coursework: {EDUCATION_DATA.coursework.join(' · ')}
+        <div className={styles.resumeGrid}>
+          {EXPERIENCE_ROLES.map((role) => (
+            <article key={role.company} className={styles.resumeCard}>
+              <span className={styles.resumePeriod}>{role.period}</span>
+              <h3 className={styles.resumeRole}>{role.role}</h3>
+              <p className={styles.resumeOrg}>
+                {role.company} · {role.location}
               </p>
-            </div>
-
-            <div className={styles.roleCard}>
-              <span className={styles.scorecardHeading}>RECOGNITION &amp; ATHLETICS</span>
-              <div className={styles.badgesList}>
-                {RECOGNITION_BADGES.map((b) => (
-                  <div key={b.title} className={styles.badgeRow}>
-                    <strong>{b.title}</strong>
-                    <p>{b.detail}</p>
-                  </div>
+              <ul className={styles.resumeBullets}>
+                {role.bullets.slice(0, 2).map((b) => (
+                  <li key={b}>{b}</li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </article>
+          ))}
 
-            <div className={styles.roleCard}>
-              <span className={styles.scorecardHeading}>CORE TOOLCHAIN</span>
-              <div className={styles.badgesList}>
-                {SKILL_GROUPS.map((g) => (
-                  <p key={g.category} className={styles.skillLine}>
-                    <strong>{g.category}:</strong> {g.items}
-                  </p>
-                ))}
-              </div>
+          <article className={styles.resumeCard}>
+            <span className={styles.resumePeriod}>{EDUCATION_DATA.period}</span>
+            <h3 className={styles.resumeRole}>{EDUCATION_DATA.degree}</h3>
+            <p className={styles.resumeOrg}>
+              {EDUCATION_DATA.school} · {EDUCATION_DATA.location}
+            </p>
+            <div className={styles.honorsList}>
+              {RECOGNITION_BADGES.slice(0, 2).map((b) => (
+                <div key={b.title} className={styles.honorChip}>
+                  <strong>{b.title}</strong>
+                  <span>{b.detail}</span>
+                </div>
+              ))}
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
-      {/* RACK 04: PING — Direct Comms & Quick Keycaps */}
+      {/* RACK 04: PING — Direct Comms Keycaps */}
       <section
         id="ping"
         className={styles.rackPlate}
@@ -454,7 +544,7 @@ export function ScrollRacks() {
       >
         <div className={styles.rackHeader}>
           <div>
-            <span className={styles.rackEyebrow}>RACK 04 // DIRECT COMMS</span>
+            <span className={styles.rackEyebrow}>04 // DIRECT COMMS</span>
             <h2 id="rack-ping-heading" className={styles.rackTitle}>
               Let&apos;s build something real.
             </h2>
