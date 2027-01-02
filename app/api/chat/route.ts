@@ -72,7 +72,7 @@ export async function POST(request: Request): Promise<Response> {
     if (contents.length === 0 || contents[0].role !== 'user') {
       contents.unshift({
         role: 'user',
-        parts: [{ text: lastUserMsg || 'Hey Yash!' }],
+        parts: [{ text: 'Hey Yash!' }],
       });
     }
 
