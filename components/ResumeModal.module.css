@@ -1,0 +1,224 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: var(--backdrop-scrim);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 880px;
+  margin-block: var(--space-4);
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 2px solid var(--border-seam);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  animation: dropSheet var(--dur-drawer) var(--ease-spring);
+}
+
+@keyframes dropSheet {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-chassis);
+  border-bottom: 1px solid var(--border-seam);
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tabBtn {
+  min-height: var(--hit-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-seam);
+  background-color: var(--bg-panel);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.tabBtn[data-active='true'] {
+  background-color: var(--key-accent-top);
+  color: var(--key-accent-ink);
+  border-color: transparent;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.downloadBtn {
+  min-height: var(--hit-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--key-dark-top);
+  color: var(--key-dark-ink);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+.closeBtn {
+  width: var(--hit-min);
+  height: var(--hit-min);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-seam);
+  background-color: var(--bg-panel);
+  color: var(--ink-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pdfFrameWrap {
+  height: 76vh;
+  background-color: #262626;
+}
+
+.pdfIframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.paperBody {
+  padding: var(--space-5) var(--space-4);
+  max-height: 78vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.docHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--paper-rule);
+}
+
+.docName {
+  font-family: var(--font-display-stack);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.docHeadline {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: var(--paper-muted);
+}
+
+.docLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--key-accent-top);
+}
+
+.docSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.docSectionTitle {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--key-accent-top);
+  border-bottom: 1px solid var(--paper-rule);
+  padding-bottom: 4px;
+}
+
+.entryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.splitRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.splitRow span {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--paper-muted);
+}
+
+.inlineLink {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--key-accent-top);
+}
+
+.docSub {
+  font-size: 0.875rem;
+  color: var(--paper-muted);
+}
+
+.docText {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.bulletList {
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+  line-height: 1.52;
+}
+
+.skillsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (min-width: 768px) {
+  .paperBody {
+    padding: var(--space-6) var(--space-8);
+  }
+}

@@ -1,4 +1,6 @@
 node_modules
 .next
 .env.local
-tsconfig.tsbuildinfo
+*.tsbuildinfo
+.DS_Store
+.audit-screenshots

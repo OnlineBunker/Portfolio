@@ -1,50 +1,44 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
+import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { SiteNav } from '../components/SiteNav';
-import { SITE_CONTENT } from '../content/site';
 import '../styles/tokens.css';
-import './globals.css';
+import './global.css';
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['700'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-body',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
   display: 'swap',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const jetBrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '500', '700'],
   variable: '--font-mono',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: SITE_CONTENT.metaTitle,
-  description: SITE_CONTENT.metaDescription,
+  title: 'Yash Dhankhar // Portfolio OS v2.0',
+  description:
+    'Interactive tactile portfolio of Yash Dhankhar — AI systems, custom Triton & KV-cache inference, multi-agent compilers, cited RAG, and 36 merged open-source pull requests.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      data-skin="warm"
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
-      <body>
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
-        <SiteNav />
-        <main id="main-content">{children}</main>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

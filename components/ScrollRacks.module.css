@@ -1,0 +1,776 @@
+.racksWrap {
+  max-width: var(--console-max);
+  margin: var(--space-6) auto var(--space-12);
+  padding-inline: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.rackPlate {
+  scroll-margin-top: 132px;
+  background-color: var(--bg-chassis);
+  border: 1px solid var(--border-seam);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-chassis);
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform 420ms var(--ease-spring), opacity 360ms var(--ease-snap);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rackPlate[data-revealed='false'] {
+    opacity: 0.85;
+    transform: translateY(18px);
+  }
+}
+
+.rackHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-seam);
+}
+
+.rackEyebrow {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--key-accent-top);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.rackTitle {
+  font-family: var(--font-display-stack);
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.rackBadge {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-seam);
+  font-family: var(--font-mono-stack);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+/* RACK 01: Clean 1-Metric Spec Plates */
+.projectsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.specPlate {
+  background-color: var(--bg-chassis-raised);
+  border: 1px solid var(--border-seam);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 220ms var(--ease-spring), border-color 180ms var(--ease-snap);
+}
+
+.specPlate:hover {
+  transform: translateY(-2px);
+}
+
+.moduleColorStrip {
+  padding: 10px var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.moduleColorStrip[data-slot='blue'] {
+  background-color: var(--cart-blue-bg);
+  color: var(--cart-blue-ink);
+}
+
+.moduleColorStrip[data-slot='yellow'] {
+  background-color: var(--cart-yellow-bg);
+  color: var(--cart-yellow-ink);
+}
+
+.moduleColorStrip[data-slot='mint'] {
+  background-color: var(--cart-mint-bg);
+  color: var(--cart-mint-ink);
+}
+
+.specBody {
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.heroFigureBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.heroFigure {
+  font-family: var(--font-display-stack);
+  font-size: clamp(2.5rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.heroFigure[data-slot='blue'] {
+  color: var(--cart-blue-bg);
+}
+
+.heroFigure[data-slot='yellow'] {
+  color: var(--key-accent-top);
+}
+
+.heroFigure[data-slot='mint'] {
+  color: var(--cart-mint-bg);
+}
+
+.heroUnit {
+  font-family: var(--font-mono-stack);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.moduleTitle {
+  font-family: var(--font-display-stack);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.moduleTagline {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.proofStrip {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-seam);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.moduleFooter {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--border-seam);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.moduleInspectBtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background-color: var(--key-accent-top);
+  color: var(--key-accent-ink);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--key-accent-side);
+  cursor: pointer;
+}
+
+.moduleMountBtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-seam);
+  background-color: var(--bg-panel);
+  color: var(--ink-primary);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.moduleMountBtn[data-mounted='true'] {
+  background-color: var(--key-dark-top);
+  color: var(--key-dark-ink);
+  border-color: transparent;
+}
+
+.moduleExtBtn {
+  min-height: 44px;
+  padding: 0 12px;
+  margin-left: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-seam);
+  background-color: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* RACK 02: Oversized Mechanical 036 OSS Trophy */
+.ossTrophyLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.ossTrophyLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.drumRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.drumCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-well);
+  border: 1px solid var(--border-seam);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-spring);
+}
+
+.drumCluster:active {
+  transform: scale(0.97);
+}
+
+.drumDigit,
+.drumDigitAccent {
+  width: 56px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    var(--counter-bg) 0%,
+    var(--counter-bg) 48%,
+    rgba(0, 0, 0, 0.55) 50%,
+    var(--counter-bg) 52%,
+    var(--counter-bg) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono-stack);
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--counter-ink);
+}
+
+.drumDigitAccent {
+  color: var(--key-accent-top);
+}
+
+.ossHeadlineWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ossHeadline {
+  font-family: var(--font-display-stack);
+  font-size: clamp(1.375rem, 2.8vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.ossSubline {
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.ossCaption {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+.ossTrophyRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ledMatrix {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 7px;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--counter-bg);
+  border: 1px solid var(--border-seam);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.ledDotPy,
+.ledDotJs {
+  height: 12px;
+  border-radius: 3px;
+  display: block;
+  transition: transform 180ms var(--ease-spring), filter 180ms ease;
+}
+
+.ledDotPy {
+  background-color: var(--key-accent-top);
+  box-shadow: 0 0 8px rgba(240, 90, 40, 0.35);
+}
+
+.ledDotJs {
+  background-color: var(--cart-yellow-bg);
+  box-shadow: 0 0 8px rgba(245, 200, 66, 0.4);
+}
+
+.ledDotPy:hover,
+.ledDotJs:hover {
+  transform: scale(1.3);
+  filter: brightness(1.25);
+  opacity: 1 !important;
+}
+
+.ossBadgesRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.repoPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.repoPill,
+.repoPillMore {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-chassis-raised);
+  border: 1px solid var(--border-seam);
+  font-family: var(--font-mono-stack);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.repoPill strong {
+  color: var(--key-accent-top);
+}
+
+.repoPillMore {
+  background-color: transparent;
+  color: var(--ink-muted);
+}
+
+.ledgerToggleBtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-seam);
+  background-color: var(--bg-panel);
+  color: var(--ink-primary);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Optional Expandable Ledger */
+.ledgerPanel {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-seam);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ossToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.langBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filterBtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-seam);
+  background-color: var(--bg-chassis-raised);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterBtn[data-active='true'] {
+  background-color: var(--key-accent-top);
+  color: var(--key-accent-ink);
+  border-color: transparent;
+}
+
+.ossInputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.repoSelect,
+.searchBox {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-seam);
+  background-color: var(--bg-well);
+  color: var(--ink-primary);
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+}
+
+.searchBox {
+  flex: 1;
+  min-width: 180px;
+}
+
+.ossCountStatus {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.ossGroupsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.ossRepoCard {
+  background-color: var(--bg-chassis-raised);
+  border: 1px solid var(--border-seam);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ossRepoTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ossRepoName {
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--key-accent-top);
+}
+
+.ossRepoLang {
+  font-family: var(--font-mono-stack);
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+}
+
+.prRows {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prAnchor {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-panel);
+  font-size: 0.75rem;
+  color: var(--ink-primary);
+}
+
+.prNumber {
+  font-family: var(--font-mono-stack);
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.prTitle {
+  font-family: var(--font-mono-stack);
+  line-height: 1.35;
+}
+
+.prDate {
+  font-family: var(--font-mono-stack);
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+}
+
+.emptyBox {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-panel);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.resetFilterBtn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background-color: var(--key-accent-top);
+  color: var(--key-accent-ink);
+  font-family: var(--font-mono-stack);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* RACK 03: 10-Second Editorial Living Resume */
+.inlineResumeTrigger,
+.backTopBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-seam);
+  background-color: var(--bg-chassis-raised);
+  color: var(--ink-primary);
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-pill-btn);
+  cursor: pointer;
+}
+
+.resumeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.resumeCard {
+  background-color: var(--bg-chassis-raised);
+  border: 1px solid var(--border-seam);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resumePeriod {
+  font-family: var(--font-mono-stack);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--key-accent-top);
+}
+
+.resumeRole {
+  font-family: var(--font-display-stack);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.resumeOrg {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.resumeBullets {
+  padding-left: 16px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.honorsList {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.honorChip {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-seam);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.honorChip strong {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-primary);
+}
+
+.honorChip span {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+/* RACK 04: Direct Comms Keycaps */
+.commsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.commsKeycapPrimary,
+.commsKeycap {
+  min-height: 68px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.commsKeycapPrimary {
+  border: 0;
+  background-color: var(--key-accent-top);
+  color: var(--key-accent-ink);
+  box-shadow: 0 4px 0 var(--key-accent-side);
+}
+
+.commsKeycap {
+  border: 1px solid var(--border-seam);
+  background-color: var(--bg-chassis-raised);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-keycap);
+}
+
+.commsKeyLabel {
+  font-family: var(--font-mono-stack);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.commsKeyValue {
+  font-family: var(--font-display-stack);
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+@media (min-width: 768px) {
+  .rackPlate {
+    padding: var(--space-6);
+  }
+
+  .ossGroupsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .commsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drumDigit,
+  .drumDigitAccent {
+    width: 68px;
+    height: 84px;
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .projectsGrid,
+  .resumeGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ossTrophyLayout {
+    grid-template-columns: 1.08fr 1fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .commsGrid {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  }
+}
